@@ -7,7 +7,9 @@
   function assetURL(info,field){
     const value=info.item?.[field]||info[field];
     if(typeof value!=='string'||!value.trim())throw Error('Missing image '+field);
-    return new URL(value,new URL(info._baseUrl||'.',manifestDirectory)).href;
+    const url=new URL(value,new URL(info._baseUrl||'.',manifestDirectory));
+    if(info._assetVersion)url.searchParams.set('v',info._assetVersion);
+    return url.href;
   }
   function loadImage(url){
     return new Promise((resolve,reject)=>{
@@ -63,8 +65,13 @@
     if(manifest&&model&&manifest.sample===model.sample&&manifest.runId===model.runId){
       // An empty or absent stage deliberately hides the previous main-case figures.
       const groups=manifest.stages?.[stage];
+      const tableKey=stage==='annotation'?'annotation':stage==='export'?'genomes':null;
+      const order=new Map((model.rows?.[tableKey]||[]).map((row,index)=>[row.id,index]));
       return Array.isArray(groups)?groups.filter(group=>group&&typeof group==='object').map(group=>({
-        ...group,sample:manifest.sample,runId:manifest.runId,_static:true,_baseUrl:manifest.baseUrl||'.'
+        ...group,
+        ...(tableKey&&Array.isArray(group.items)?{items:group.items.map(item=>({...item,label:item.id}))
+          .sort((a,b)=>(order.get(a.id)??Number.MAX_SAFE_INTEGER)-(order.get(b.id)??Number.MAX_SAFE_INTEGER))}:{}),
+        sample:manifest.sample,runId:manifest.runId,_static:true,_baseUrl:manifest.baseUrl||'.',_assetVersion:manifest.assetVersion
       })):[];
     }
     return window.NexoReportFigures?.extras(model,stage)||[];

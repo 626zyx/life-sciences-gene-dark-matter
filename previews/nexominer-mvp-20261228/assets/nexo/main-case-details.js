@@ -47,6 +47,10 @@
         'length_value','length_denominator_source','family_used_for_denominator','structural_blockers']);
     }
     let output='';
+    if(key==='assembly'){
+      output=section('读段回贴支持',record.reads_back_mapping,['num_reads','coverage_pct','mean_depth','depth_status'],
+        '覆盖率表示被读段覆盖的序列比例，平均深度以倍数表示。深度状态按本次结果记录展示。');
+    }
     if(key==='annotation'){
       output=table('结构域命中明细',record.annotation_hits||[],hitColumns,'annotation_hits',
         '结构域位置使用氨基酸坐标；同一蛋白可有多条命中。','未检出结构域命中');
