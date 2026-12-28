@@ -18,6 +18,35 @@
 #nexo-result-drawer .nxd-cds-detail{margin-top:20px;padding:12px;border:1px solid #e2e7ef;border-radius:8px}
 #nexo-result-drawer .nxd-cds-detail>summary{cursor:pointer;font-size:13px;color:#2c4261;overflow-wrap:anywhere}
 #nexo-result-drawer .nxd-cds-detail .nxd-detail-section{margin-top:15px}
+#nexo-result-drawer .nxd-record-block{margin:22px 0 0}
+#nexo-result-drawer .nxd-record-block>h4{margin:0 0 14px;color:#293c57;font-size:14px;font-weight:600}
+#nexo-result-drawer .nxd-record-annotations{border-top:1px solid #e5eaf0;padding-top:22px}
+#nexo-result-drawer .nxd-record-annotations>.nxd-detail-section:first-of-type{margin-top:0}
+#nexo-result-drawer .nxd-seq-panel{margin-top:26px;border:1px solid #e1e7ef;border-radius:10px;background:#fff;overflow:hidden}
+#nexo-result-drawer .nxd-seq-panel>summary{display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;list-style:none;color:#293c57;font-size:14px;font-weight:600}
+#nexo-result-drawer .nxd-seq-panel>summary::-webkit-details-marker{display:none}
+#nexo-result-drawer .nxd-seq-summary{font-size:12px;font-weight:400;color:#6c7788}
+#nexo-result-drawer .nxd-seq-toggle{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;font-weight:400;color:#536985;white-space:nowrap}
+#nexo-result-drawer .nxd-seq-toggle::after{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+#nexo-result-drawer .nxd-seq-panel[open]>.nxd-seq-content{border-top:1px solid #e8edf3}
+#nexo-result-drawer .nxd-seq-panel .nxd-seq-collapse{display:none}
+#nexo-result-drawer .nxd-seq-panel[open] .nxd-seq-expand{display:none}
+#nexo-result-drawer .nxd-seq-panel[open] .nxd-seq-collapse{display:inline}
+#nexo-result-drawer .nxd-seq-panel[open] .nxd-seq-toggle::after{transform:rotate(225deg);margin-top:3px}
+#nexo-result-drawer .nxd-seq-content{padding:16px}
+#nexo-result-drawer .nxd-seq-block+.nxd-seq-block{margin-top:18px}
+#nexo-result-drawer .nxd-seq-block-title{display:flex;align-items:baseline;gap:10px;justify-content:space-between;margin-bottom:9px}
+#nexo-result-drawer .nxd-seq-block h5{margin:0;color:#344760;font-size:12px;font-weight:500;overflow-wrap:anywhere}
+#nexo-result-drawer .nxd-seq-block-title>span{font-size:11px;color:#7b8798;white-space:nowrap}
+#nexo-result-drawer .nxd-seq-scroll{max-height:220px;overflow:auto;background:#f8fafc;border:1px solid #e9edf2;border-radius:6px;padding:10px 0;outline-offset:2px}
+#nexo-result-drawer .nxd-seq-line{display:flex;gap:14px;min-width:max-content;padding:0 12px;font:12px/1.9 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;letter-spacing:0}
+#nexo-result-drawer .nxd-seq-line code{display:block;white-space:pre;width:69ch;font:inherit;color:#334b65;background:none;padding:0}
+#nexo-result-drawer .nxd-seq-position{display:block;width:5ch;text-align:right;color:#8a96a7;user-select:none;flex:none}
+#nexo-result-drawer .nxd-seq-sub{margin-top:16px;border-top:1px solid #e9edf2;padding-top:12px}
+#nexo-result-drawer .nxd-seq-sub>summary{cursor:pointer;font-size:12px;line-height:1.7;color:#536985;overflow-wrap:anywhere}
+#nexo-result-drawer .nxd-seq-sub[open]>summary{margin-bottom:12px}
+#nexo-result-drawer .nxd-seq-note{font-size:12px;line-height:1.8;color:#6c7788;margin:0 0 14px}
+#nexo-result-drawer .nxd-seq-mock{background:#fff7e8;color:#8a6228;border-radius:6px;padding:10px}
 #nexo-result-drawer .nxd-detail-section[hidden],#nexo-result-drawer .nxd-cds-detail[hidden]{display:none}
 
 /* Preserve complete taxonomic names; the result table already scrolls horizontally. */

@@ -61,7 +61,7 @@
       const segments=Array.isArray(record.segments)?record.segments:[];
       const hasNumber=value=>(typeof value==='number'||typeof value==='string'&&value.trim()!=='')&&Number.isFinite(Number(value));
       output+='<section class="nxd-detail-section"><h4>包含的序列</h4>'+
-        '<p class="nxd-detail-source">人工间隔连接仅用于序列表示，不代表实际组装结果。</p>'+
+        (record.nt_sequence_representation==='artificial_100N_join_not_assembly'?'<p class="nxd-detail-source">位置使用导出串联序列的坐标；片段之间的人工间隔不代表实际组装结果。</p>':'')+
         (segments.length?'<ul class="nxd-sequence-list">'+segments.map(segment=>
           '<li><div class="nxd-sequence-id">'+valueSpan('nxd-raw-value','contig_id',segment.contig_id)+'</div>'+
           '<p class="nxd-sequence-meta">长度 '+valueSpan('nxd-raw-value','nt_length',segment.nt_length)+(hasNumber(segment.nt_length)?' nt':'')+
