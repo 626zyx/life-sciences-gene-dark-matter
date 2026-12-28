@@ -8000,12 +8000,12 @@ window.NEXO_NUMBER_TEXT=[[["genomes","rows","0","completeness","score"],"0.0"],[
     };
     return [keys,...items.map(row=>keys.map(k=>row[k]??''))].map(a=>a.map(cell).join(sep)).join('\n')+'\n';
   }
-  // The source TSV stores a literal list in this cell. Link the exact text without
-  // converting it to a JSON array or changing the surrounding quotes/brackets.
+  // Parse source list cells for display and links; exports retain the raw TSV text.
   function referenceIds(key,val){
     if(key==='rdrp_final_contig_ids'&&typeof val==='string'){
-      try{const ids=JSON.parse(val);if(Array.isArray(ids))return ids.filter(id=>typeof id==='string'&&id.length)}catch{}
-      if(/^\[\s*(?:'[^']+'\s*(?:,\s*'[^']+'\s*)*)?\]$/.test(val))return [...val.matchAll(/'([^']+)'/g)].map(match=>match[1]);
+      const source=val.trim();
+      try{const ids=JSON.parse(source);if(Array.isArray(ids))return ids.filter(id=>typeof id==='string'&&id.length)}catch{}
+      if(/^\[\s*(?:'[^']+'\s*(?:,\s*'[^']+'\s*)*)?\]$/.test(source))return [...source.matchAll(/'([^']+)'/g)].map(match=>match[1]);
       return [];
     }
     return (Array.isArray(val)?val:[val]).filter(v=>typeof v==='string'&&v.length);
@@ -39285,13 +39285,14 @@ if(!window.NexoDrawer){
         '" aria-label="查看'+html(labels[ref.key])+' '+html(id)+'"','nxd-object-link'):html(value(id));
     };
     let body=valueSpan('nxd-value',x.key,val);
-    if(Array.isArray(val)&&val.length){
-      body='<div class="nxd-members">'+val.map(id=>'<div>'+linkFor(id)+'</div>').join('')+'</div>';
+    const members=Array.isArray(val)?val:x.key==='rdrp_final_contig_ids'?fields.referenceIds(x.key,val):null;
+    if(members?.length){
+      body='<div class="nxd-members">'+members.map(id=>'<div>'+linkFor(id)+'</div>').join('')+'</div>';
+    }else if(Array.isArray(val)||x.key==='rdrp_final_contig_ids'&&/^\s*\[\s*\]\s*$/.test(String(val))){
+      body=valueSpan('nxd-value',x.key,[]);
     }else if(ref){
       const id=fields.referenceIds(x.key,val)[0];
-      // Surround the exact source substring with a link. Do not reconstruct a TSV cell.
-      const pos=typeof val==='string'&&id?val.indexOf(id):-1;
-      if(pos>=0)body=html(val.slice(0,pos))+linkFor(id)+html(val.slice(pos+id.length));
+      if(id)body=linkFor(id);
     }
     return '<td '+attr+(ref?' class="nxd-object-cell"':'')+'>'+body+'</td>';
   }

@@ -14,3 +14,7 @@
 #nexo-result-drawer .nxd-cds-detail>summary{cursor:pointer;font-size:13px;color:#2c4261;overflow-wrap:anywhere}
 #nexo-result-drawer .nxd-cds-detail .nxd-detail-section{margin-top:15px}
 #nexo-result-drawer .nxd-detail-section[hidden],#nexo-result-drawer .nxd-cds-detail[hidden]{display:none}
+
+/* Preserve complete taxonomic names; the result table already scrolls horizontally. */
+#nexo-result-drawer .nxd-table-wrap :is(th,td):is([data-key="family"],[data-key="layer1.family_like"]){min-width:144px;max-width:none;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#nexo-result-drawer .nxd-table-wrap td:is([data-key="family"],[data-key="layer1.family_like"]) :is(.nxd-value,.nxd-family){white-space:nowrap;overflow-wrap:normal;word-break:normal}
