@@ -39744,6 +39744,7 @@ if(!window.NexoDrawer){
           }
           if(act==='stage'){
             if(el.dataset.nxdTarget==='export'){
+              window.NexoDrawer.close();
               const grid=this.querySelector('.nxd-file-grid');
               grid?.scrollIntoView({block:'center',behavior:'instant'});
               grid?.querySelector('.nxd-open-file')?.focus({preventScroll:true});
