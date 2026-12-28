@@ -10,6 +10,11 @@
 #nexo-result-drawer .nxd-detail-table-scroll th,#nexo-result-drawer .nxd-detail-table-scroll td{padding:9px 10px;text-align:left;vertical-align:top;border:0;border-bottom:1px solid #edf0f4;min-width:72px;max-width:290px;overflow-wrap:anywhere}
 #nexo-result-drawer .nxd-detail-table-scroll th{background:#f6f8fb;font-weight:500;color:#596a82;white-space:nowrap}
 #nexo-result-drawer .nxd-detail-table-scroll tr:last-child td{border-bottom:0}
+#nexo-result-drawer .nxd-sequence-list{list-style:none;margin:0;padding:0}
+#nexo-result-drawer .nxd-sequence-list>li{padding:10px 0;min-width:0}
+#nexo-result-drawer .nxd-sequence-list>li+li{border-top:1px solid #edf0f4}
+#nexo-result-drawer .nxd-sequence-id{font-size:13px;font-weight:500;line-height:1.6;overflow-wrap:anywhere}
+#nexo-result-drawer .nxd-sequence-meta{margin:4px 0 0;color:#6c7788;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
 #nexo-result-drawer .nxd-cds-detail{margin-top:20px;padding:12px;border:1px solid #e2e7ef;border-radius:8px}
 #nexo-result-drawer .nxd-cds-detail>summary{cursor:pointer;font-size:13px;color:#2c4261;overflow-wrap:anywhere}
 #nexo-result-drawer .nxd-cds-detail .nxd-detail-section{margin-top:15px}

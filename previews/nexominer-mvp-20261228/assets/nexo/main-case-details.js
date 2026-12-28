@@ -51,10 +51,6 @@
       output=section('读段回贴支持',record.reads_back_mapping,['num_reads','coverage_pct','mean_depth','depth_status'],
         '覆盖率表示被读段覆盖的序列比例，平均深度以倍数表示。深度状态按本次结果记录展示。');
     }
-    if(key==='annotation'){
-      output=table('结构域命中明细',record.annotation_hits||[],hitColumns,'annotation_hits',
-        '结构域位置使用氨基酸坐标；同一蛋白可有多条命中。','未检出结构域命中');
-    }
     if(key==='rdrpLabels'||key==='rdrps')output+=classification(record);
     if(key==='rdrps'){
       output+=table('核酸位置',record.nt_locations||[],[['start','起点 / nt'],['end','终点 / nt'],['strand','链方向'],
@@ -62,9 +58,16 @@
       output+=completeness(record.completeness);
     }
     if(key==='genomes'){
-      output+=table('包含的序列',record.segments||[],[['contig_id','组装序列编号'],['nt_length','长度 / nt'],
-        ['start','起点 / nt'],['end','终点 / nt']],'segments',
-        '人工间隔连接仅用于序列表示，不代表实际组装结果。');
+      const segments=Array.isArray(record.segments)?record.segments:[];
+      const hasNumber=value=>(typeof value==='number'||typeof value==='string'&&value.trim()!=='')&&Number.isFinite(Number(value));
+      output+='<section class="nxd-detail-section"><h4>包含的序列</h4>'+
+        '<p class="nxd-detail-source">人工间隔连接仅用于序列表示，不代表实际组装结果。</p>'+
+        (segments.length?'<ul class="nxd-sequence-list">'+segments.map(segment=>
+          '<li><div class="nxd-sequence-id">'+valueSpan('nxd-raw-value','contig_id',segment.contig_id)+'</div>'+
+          '<p class="nxd-sequence-meta">长度 '+valueSpan('nxd-raw-value','nt_length',segment.nt_length)+(hasNumber(segment.nt_length)?' nt':'')+
+          ' · 位置 '+valueSpan('nxd-raw-value','start',segment.start)+'–'+valueSpan('nxd-raw-value','end',segment.end)+
+          (hasNumber(segment.start)&&hasNumber(segment.end)?' nt':'')+'</p></li>').join('')+'</ul>':
+          '<p class="nxd-detail-empty">'+html(fields.display('segments',record.segments))+'</p>')+'</section>';
       output+=completeness(record.completeness);
     }
     if(key==='contigs'){

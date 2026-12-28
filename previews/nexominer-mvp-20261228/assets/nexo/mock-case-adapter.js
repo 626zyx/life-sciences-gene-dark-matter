@@ -27,7 +27,7 @@
   function tableNote(model,key){
     const report=model.reports?.[key];
     if(report?.mock)return '演示数据：'+(report.sourceNote||'本次测试包未保存该明细；以下记录用于演示产品交互，不是本次运行结果。').replace(/^演示数据[：:]\s*/, '');
-    if(key==='annotation'&&binding(model)?.annotationMockDetails)return '本表为真实状态记录；详情和图片中的结构域位置另以演示数据补充，不改变本表的命中数。';
+    if(key==='annotation'&&binding(model)?.annotationMockDetails)return '本表为真实状态记录；图片中的结构域位置另以演示数据补充，不改变本表的命中数。';
     return '';
   }
   function stageMode(model,id){
@@ -36,8 +36,7 @@
     const mocked=keys.some(key=>model.reports[key]?.mock);
     const real=keys.some(key=>model.reports[key]&&!model.reports[key].mock);
     const figureMock=(root.NexoMockCaseFigures||[]).some(m=>m.exampleKey===model.key&&m.runId===model.runId&&m.sample===model.sample&&m.stages?.[id]?.length);
-    const detailMock=id==='annotation'&&!!fixture.annotationMockDetails;
-    return mocked&&!real?'mock':mocked||figureMock||detailMock?'mixed':'';
+    return mocked&&!real?'mock':mocked||figureMock?'mixed':'';
   }
   const realRecord=extra.record,realDetails=extra.renderDetails;
   extra.record=(model,key,id)=>realRecord(model,key,id)||
@@ -61,17 +60,7 @@
       }).join('');
       return {html:(base?.html||'')+members,fieldCount:count};
     }
-    const mock=key==='annotation'?binding(model)?.annotationMockDetails?.[item.original_sequence_id]:null;
-    if(!mock)return base;
-    const {html,valueSpan}=ui;
-    const columns=[['analysis','注释来源'],['signature_acc','结构域编号'],['signature_desc','描述'],['aa_start','起点 / aa'],['aa_end','终点 / aa']];
-    const hits=mock.annotation_hits||[];
-    const table=hits.length?'<div class="nxd-detail-table-scroll"><table><thead><tr>'+columns.map(([key,label])=>'<th title="'+html(key)+'">'+html(label)+'</th>').join('')+'</tr></thead><tbody>'+hits.map(hit=>'<tr>'+columns.map(([key])=>'<td>'+valueSpan('nxd-raw-value',key,hit[key])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':
-      '<p class="nxd-detail-empty">标准 InterPro 命中数为 0，本条不模拟结构域位置；不据此判断六库无命中。</p>';
-    const section='<section class="nxd-detail-section nxd-mock-detail"><h4>结构域位置示意 <span class="nxd-mock-badge">演示数据</span></h4>'+ 
-      '<div data-detail-field="mock_annotation_hits" data-label="演示数据 结构域位置" data-key-name="mock_annotation_hits aa_start aa_end">'+
-      '<p class="nxd-detail-source">'+html(mock.sourceNote)+'</p>'+table+'</div></section>';
-    return {html:(base?.html||'')+section,fieldCount:(base?.fieldCount||0)+1};
+    return base;
   };
   // Small uncompressed ZIP writer; every entry retains explicit mock provenance.
   function zip(files){

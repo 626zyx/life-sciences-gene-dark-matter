@@ -75,7 +75,6 @@
     if(model.reports[key]?.kind==='altAnnotation'){
       const match=data.metadata[model.key].relationships.annotationToAssembly.find(row=>row.proteinId===item.original_sequence_id);
       if(match)section('组装来源',{mapped_contig_id:match.contigId,mapping_choice_keys:match.choiceKeys});
-      body+='<p class="nxd-detail-source">本包未提供逐结构域命中坐标；标准 InterPro 命中为 0 不等于六库无命中。</p>';
     }else{
       const displayRecord=key==='contigs'?{...item,cds:item.cds?.map(cds=>({...cds,aa_length:typeof cds.aa_seq==='string'?cds.aa_seq.length:cds.aa_length}))}:item;
       const base=root.NexoStructuredDetails?.render(key,displayRecord,ui);
