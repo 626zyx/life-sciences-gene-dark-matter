@@ -7481,10 +7481,9 @@ html[data-mvp-skin] #view .chat-flow .turn-me .turn-b:has(>.nxd-request){
 .nxd-work-content .nxd-detail{padding-top:0}
 .nxd-detail-nav{display:flex;gap:14px;align-items:center;position:sticky;top:0;z-index:2;background:#fff;padding:10px 0;min-height:41px;border-bottom:1px solid var(--line-2)}
 .nxd-detail-nav>.nxd-link{flex:none;white-space:nowrap;font-size:12px;padding:0}
-.nxd-detail-nav .nxd-field-query{margin-left:auto;max-width:224px;height:30px;font-size:12px}
 .nxd-detail-heading{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:13px 0 3px}
 .nxd-detail-heading .nxd-id{margin:0;font:600 16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink)}
-.nxd-field-total,.nxd-file-only{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.nxd-file-only{font-size:12px;color:var(--ink-3);white-space:nowrap}
 .nxd-file-only{margin-left:8px}
 .nxd-detail>.nxd-fields{margin:4px 0 10px}
 .nxd-detail .nxd-fields>div{padding:8px 0;grid-template-columns:minmax(102px,28%) minmax(0,1fr);gap:10px;align-items:start;min-width:0}
@@ -7504,11 +7503,8 @@ html[data-mvp-skin] #view .chat-flow .turn-me .turn-b:has(>.nxd-request){
 .nxd-detail .nxd-fields .nxd-raw-items:not(.nxd-raw-groups)>li+li{margin-top:3px;padding-top:0;border:0}
 .nxd-detail .nxd-fields .nxd-raw-items>li{min-width:0;overflow-wrap:anywhere}
 .nxd-detail .nxd-private-value{font-size:12px;color:#697381}
-.nxd-detail .nxd-fields .nxd-field-found>dt,.nxd-detail .nxd-fields .nxd-field-found>dt>button{color:#284d8e;font-weight:600}
-.nxd-field-empty{padding:30px 4px;text-align:center;color:var(--ink-3)}
 @container nexo-right (max-width:480px){
  .nxd-detail-nav{gap:9px}
- .nxd-detail-nav .nxd-field-query{padding-inline:6px;max-width:162px}
  .nxd-detail .nxd-fields>div,.nxd-detail .nxd-fields .nxd-fields>div{grid-template-columns:minmax(84px,30%) minmax(0,1fr);gap:7px}
  .nxd-detail .nxd-group-field>dd{margin-left:2px;padding-left:8px}
  .nxd-detail .nxd-fields .nxd-fields .nxd-fields>div{grid-template-columns:minmax(0,1fr);gap:2px}
@@ -7516,7 +7512,6 @@ html[data-mvp-skin] #view .chat-flow .turn-me .turn-b:has(>.nxd-request){
 }
 @container nexo-right (max-width:340px){
  .nxd-detail-nav{flex-wrap:wrap}
- .nxd-detail-nav .nxd-field-query{order:3;max-width:none;flex-basis:100%}
  .nxd-detail-nav>[data-fold-all]{margin-left:auto}
  .nxd-detail-heading{flex-wrap:wrap}
 }
@@ -38731,15 +38726,15 @@ if(!window.NexoDrawer){
  const main=document.getElementById('main'),chat=document.getElementById('view');
  main.append(shell);
  const body=shell.querySelector('.nexo-drawer-body'),grip=shell.querySelector('.nexo-drawer-grip');
- let trigger=null,ownerSession=null,ownerRoute=null,preferredWidth=null;
+ let trigger=null,ownerSession=null,ownerRoute=null,preferredWidth=null,triggerSelectionCleared=false;
  const syncTriggers=()=>{
-   const picture=!shell.hidden&&shell.dataset.kind==='picture'?body.querySelector('.nxd-picture'):null;
+   const picture=!triggerSelectionCleared&&!shell.hidden&&shell.dataset.kind==='picture'?body.querySelector('.nxd-picture'):null;
    document.querySelectorAll('nexo-process [data-nxd-picture]').forEach(button=>{
      const selected=!!picture&&picture.dataset.owner===button.closest('nexo-process').dataset.card&&picture.dataset.picture===button.dataset.nxdPicture;
      button.classList.toggle('nxd-reading',selected);
      if(selected)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
    });
-   const active=!shell.hidden&&shell.dataset.kind==='real'?body.querySelector('nexo-results')?.card?.view:null;
+   const active=!triggerSelectionCleared&&!shell.hidden&&shell.dataset.kind==='real'?body.querySelector('nexo-results')?.card?.view:null;
    const key=active?.reviewKey||active?.stage||active?.table;
    document.querySelectorAll('nexo-process [data-nxd-target]').forEach(button=>{
      const on=Boolean(active)&&(button.dataset.nxdTarget===key||button.dataset.nxdTarget==='export'&&!active.stage&&!active.reviewKey);
@@ -38770,6 +38765,7 @@ if(!window.NexoDrawer){
    });
  }
  const close=(restore=true)=>{
+   triggerSelectionCleared=false;
    if(shell.hidden)return;
    anchored(()=>{shell.hidden=true;delete main.dataset.nexoSplit;main.style.removeProperty('--nexo-share');});fitComposer();
    syncTriggers();if(restore&&trigger?.isConnected)trigger.focus({preventScroll:true});
@@ -38797,6 +38793,7 @@ if(!window.NexoDrawer){
  window.NexoDrawer={
   show({key,title='',node,kind=''}){
    if(!node||typeof node.nodeType!=='number')throw new TypeError('NexoDrawer.show needs a DOM node');
+   triggerSelectionCleared=false;
    const changed=shell.dataset.key!==String(key),wasHidden=shell.hidden;
    if(!shell.contains(document.activeElement))trigger=document.activeElement;
    ownerSession=sid();ownerRoute=S.route;shell.dataset.key=String(key);shell.dataset.kind=String(kind);
@@ -38810,6 +38807,7 @@ if(!window.NexoDrawer){
    if(changed||wasHidden)(heading||shell.querySelector('.nexo-drawer-close')).focus({preventScroll:true});
    return body;
   },
+  clearTriggerSelection(){triggerSelectionCleared=true;syncTriggers();},
   close(){close();},isOpen(){return !shell.hidden;},syncTriggers,body
  };
  shell.querySelector('.nexo-drawer-close').onclick=()=>close();
@@ -39231,45 +39229,13 @@ if(!window.NexoDrawer){
     const ui={fields,rawFields,html,valueSpan};
     const extra=model.key!=='real'?window.NexoExtraCaseUI?.renderDetails(model,key,record,ui):
       source&&source.runId===model.runId&&source.sample===model.sample?window.NexoStructuredDetails?.render(key,record,ui):null;
-    const total=Object.keys(ordered).length+(extra?.fieldCount||0);
     const body=rawFields(ordered,cols,r.raw)+(extra?.html||'');
-    const find=total>=7?'<label class="nxd-search nxd-field-query">'+icon('search')+
-      '<input type="search" data-find-detail placeholder="查找字段" aria-label="查找中文或原始字段名" autocomplete="off"></label>':'';
     const back=currentHop(v)?backLink('返回原表','returnRelated'):backLink('返回记录表');
     return '<div class="nxd-detail">'+
-      '<div class="nxd-detail-nav">'+back+find+'</div>'+
-      '<div class="nxd-detail-heading"><h3 class="nxd-id" tabindex="-1">'+html(tableNames[examples.keyOf(v)])+'详情</h3>'+
-      '<span class="nxd-field-total" aria-live="polite" data-total="'+total+'">显示 '+total+' 个字段</span></div>'+
-      '<div class="nxd-field-empty" hidden>没有匹配的字段 <button type="button" data-clear-detail class="nxd-link">清除查找</button></div>'+body+'</div>';
+      '<div class="nxd-detail-nav">'+back+'</div>'+
+      '<div class="nxd-detail-heading"><h3 class="nxd-id" tabindex="-1">'+html(tableNames[examples.keyOf(v)])+'详情</h3></div>'+
+      body+'</div>';
   }
-  function findDetail(input){
-    const node=input.closest('.nxd-detail');
-    if(!node)return;
-    const text=input.value.trim().toLowerCase(),stat=node.querySelector('.nxd-field-total');
-    let matches=0;
-    for(const field of node.querySelectorAll('.nxd-fields > [data-field], [data-detail-field]')){
-      const {label,keyName}=field.dataset;
-      const found=!!text&&[label,keyName].some(s=>s?.toLowerCase().includes(text));
-      field.hidden=!!text&&!found;
-      field.classList.toggle('nxd-field-found',found);
-      if(found)matches++;
-    }
-    for(const group of node.querySelectorAll('.nxd-detail-section'))group.hidden=!!text&&![...group.querySelectorAll('[data-field], [data-detail-field]')].some(field=>!field.hidden);
-    for(const group of node.querySelectorAll('.nxd-cds-detail')){
-      group.hidden=!!text&&![...group.querySelectorAll('.nxd-detail-section')].some(section=>!section.hidden);
-      if(text&&!group.hidden)group.open=true;
-    }
-    const seq=node.querySelector('.nxd-seq-main');
-    const note=seq?.querySelector('.nxd-seq-notice')||node.querySelector('.nxd-seq-field .nxd-seq-notice[data-shared]');
-    if(note){
-      note.dataset.shared='true';
-      const first=node.querySelector('.nxd-seq-field:not([hidden]) dd')||seq.querySelector('dd');
-      first.appendChild(note);
-    }
-    node.querySelector('.nxd-field-empty').hidden=!text||matches>0;
-    stat.textContent=text?'匹配 '+matches+' 个字段':'显示 '+stat.dataset.total+' 个字段';
-  }
-
   function searchBox(text){
     return '<label class="nxd-search">'+icon('search')+'<input type="search" data-nxd-input="search" aria-label="搜索结果" placeholder="搜索记录" value="'+html(text||'')+'"></label>';
   }
@@ -39430,10 +39396,6 @@ if(!window.NexoDrawer){
         this.addEventListener('compositionend',e=>this.inputAction(e));
         this.addEventListener('keydown',e=>{
           if(e.key==='Escape'){
-            if(e.target.hasAttribute('data-find-detail')&&e.target.value){
-              e.stopPropagation();e.preventDefault();e.target.value='';findDetail(e.target);return;
-            }
-
             const s=tableState(this.card.view),hop=currentHop(this.card.view),what=hop?'returnRelated':s.detail?'back':s.filterOpen?'filter':'';
 
             if(what){e.stopPropagation();e.preventDefault();this.querySelector('[data-nx="'+what+'"]')?.click();}
@@ -39475,7 +39437,6 @@ if(!window.NexoDrawer){
     refresh(top=false){if(!this.reviewViews){saved.activeCard=this.dataset.card;persist();}this.draw(top);}
     inputAction(e){
       if(e.isComposing)return;
-      if(e.target.hasAttribute('data-find-detail')){findDetail(e.target);return;}
       const {nxdInput:key,nxdRange:field,bound}=e.target.dataset;
       if(field){
         const s=tableState(this.card.view),next={...s.filters[field]};
@@ -39496,7 +39457,7 @@ if(!window.NexoDrawer){
     }
     changeAction(e){
       const el=e.target,v=this.card.view,s=tableState(v),d=el.dataset;
-      if(el.hasAttribute('data-find-detail')||d.nxdRange)return;
+      if(d.nxdRange)return;
       if(d.nxdFilter){
         if(el.value)s.filters[d.nxdFilter]=el.value;else delete s.filters[d.nxdFilter];
         s.page=0;
@@ -39511,12 +39472,6 @@ if(!window.NexoDrawer){
       this.refresh();
     }
     clickAction(e){
-      const clearDetail=e.target.closest('[data-clear-detail]');
-      if(clearDetail){
-        const input=clearDetail.closest('.nxd-detail').querySelector('[data-find-detail]');
-        input.value='';findDetail(input);input.focus({preventScroll:true});return;
-      }
-
       const el=e.target.closest('[data-nx]');
 
       if(!el){
@@ -39744,7 +39699,7 @@ if(!window.NexoDrawer){
           }
           if(act==='stage'){
             if(el.dataset.nxdTarget==='export'){
-              window.NexoDrawer.close();
+              window.NexoDrawer.clearTriggerSelection();
               const grid=this.querySelector('.nxd-file-grid');
               grid?.scrollIntoView({block:'center',behavior:'instant'});
               grid?.querySelector('.nxd-open-file')?.focus({preventScroll:true});
