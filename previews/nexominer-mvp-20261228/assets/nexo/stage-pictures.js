@@ -61,7 +61,9 @@
   }
   const lastImage=new Map();
   function chartGroups(model,stage){
-    const manifest=window.NexoMainCaseFigures;
+    const manifest=[window.NexoMainCaseFigures,...(window.NexoExtraCaseFigures||[])].find(item=>
+      item&&model&&item.sample===model.sample&&item.runId===model.runId&&
+      (item===window.NexoMainCaseFigures?model.key==='real':!item.exampleKey||item.exampleKey===model.key));
     if(manifest&&model&&manifest.sample===model.sample&&manifest.runId===model.runId){
       // An empty or absent stage deliberately hides the previous main-case figures.
       const groups=manifest.stages?.[stage];
@@ -74,6 +76,7 @@
         sample:manifest.sample,runId:manifest.runId,_static:true,_baseUrl:manifest.baseUrl||'.',_assetVersion:manifest.assetVersion
       })):[];
     }
+    if(model?.key!=='real')return [];
     return window.NexoReportFigures?.extras(model,stage)||[];
   }
   async function show(model,stage,owner){
@@ -180,5 +183,5 @@
     watch.observe(view);
     await switchTo(current);
   }
-  window.NexoStagePictures=Object.freeze({available:(model,stage)=>chartGroups(model,stage).length>0,show});
+  window.NexoStagePictures=Object.freeze({available:(model,stage)=>chartGroups(model,stage).length>0,titles:(model,stage)=>chartGroups(model,stage).map(group=>group.title),show});
 })();

@@ -1,0 +1,117 @@
+{
+  "schema": "nexominer.verified_plots.v1",
+  "status": "complete",
+  "requested_stage": "discovery",
+  "sample_id": "SRR6051182_1",
+  "source_task_output": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\plotting\\raw-case\\example_data",
+  "draw_method": "科研老师 Matplotlib 脚本适配版",
+  "dependencies": {
+    "python": "3.12.16",
+    "matplotlib": "3.10.8",
+    "font": "Microsoft YaHei",
+    "svg_fonttype": "path"
+  },
+  "original_scripts": [
+    {
+      "filename": "01_plot_library_composition.py",
+      "sha256": "e61d3decf24a4c6b16097d1c4e18f993b3a9e4ad2658b49f9d0d4e4ceb7214cd"
+    },
+    {
+      "filename": "03_plot_segmented_assembly.py",
+      "sha256": "90a30435602c2b50c335533fb681c121543052798a58e40ad3b976371cef89c1"
+    },
+    {
+      "filename": "04_plot_protein_annotations.py",
+      "sha256": "dca6582a29997b1f7d8888c3d53a5805914950682ac22ee21fa41c7afc7a2ee6"
+    }
+  ],
+  "sources": {
+    "assembly": {
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\plotting\\raw-case\\example_data\\assembly\\SRR6051182_1\\trinity_out.Trinity.fasta.gz",
+      "relative_path": "assembly/SRR6051182_1/trinity_out.Trinity.fasta",
+      "sha256": "237a733179092c839f5f6b49b06a60a5f881dc0378124e54ca1000892c9c2236",
+      "bytes": 22891058,
+      "packed_sha256": "ffadb20cc3d2aab9e97f09defa74790988deb658d245655fba7c24b38a039d08",
+      "origin_run_id": "prepare_run_02_threads64",
+      "relationship": "preparation output used directly by downstream preflight"
+    },
+    "annotated": {
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\plotting\\raw-case\\example_data\\diamond\\SRR6051182_1_diamond_nr.blastx.annotated.txt.gz",
+      "relative_path": "diamond/SRR6051182_1_diamond_nr.blastx.annotated.txt",
+      "sha256": "b2d2f3fef0474d67d553e3eadf891e6d33fde37aaa5f67bf063d9456ee45e355",
+      "bytes": 32326346,
+      "packed_sha256": "9486ef213a0d1d45d4d1e9e2b5f8a05926c5813ffb616c5ad3a763f7ba0ddda1",
+      "origin_run_id": "prepare_run_02_threads64",
+      "relationship": "preparation output used directly by downstream preflight"
+    },
+    "fastp_json": {
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\plotting\\raw-case\\example_data\\qc\\SRR6051182_1.fastp.json",
+      "relative_path": "qc/SRR6051182_1.fastp.json",
+      "sha256": "fd11423ace71247e5d4ab94c3795299908628a2a097310534b5a8c6ef63f0840",
+      "bytes": 100234,
+      "packed_sha256": "fd11423ace71247e5d4ab94c3795299908628a2a097310534b5a8c6ef63f0840",
+      "origin_run_id": "prepare_run_02_threads64",
+      "relationship": "preparation output used directly by downstream preflight"
+    }
+  },
+  "plots": [
+    {
+      "stage": "preparation",
+      "id": "read_quality",
+      "title": "读段质量",
+      "selector_label": "SRR6051182_1",
+      "paths": {
+        "png": "stage0_preparation/SRR6051182_1_read_quality.png",
+        "svg": "stage0_preparation/SRR6051182_1_read_quality.svg",
+        "data": "stage0_preparation/SRR6051182_1_read_quality.data.json"
+      },
+      "source_keys": [
+        "fastp_json"
+      ],
+      "statistics": {
+        "curves": 4,
+        "points_per_curve": [
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "draw_method": "Matplotlib line plots of saved fastp mean quality; no smoothing",
+      "font": "Microsoft YaHei"
+    },
+    {
+      "stage": "discovery",
+      "id": "library_composition",
+      "title": "文库组成",
+      "selector_label": "全量组装 contig",
+      "paths": {
+        "svg": "stage1_library/SRR6051182_1_library_composition.svg",
+        "png": "stage1_library/SRR6051182_1_library_composition.png",
+        "data": "stage1_library/SRR6051182_1_library_composition.data.json"
+      },
+      "source_keys": [
+        "assembly",
+        "annotated"
+      ],
+      "source_filenames": [
+        "assembly/SRR6051182_1/trinity_out.Trinity.fasta",
+        "diamond/SRR6051182_1_diamond_nr.blastx.annotated.txt"
+      ],
+      "statistics": {
+        "total_contigs": 41915,
+        "diamond_annotated_contigs": 14559,
+        "unannotated_contigs": 27356,
+        "rna_virus_contigs": 53
+      }
+    }
+  ],
+  "validation": {
+    "diamond_rows": 70178,
+    "diamond_blank_classification_rows": 0,
+    "library_contigs": 41915,
+    "source_files_modified": false
+  },
+  "run_id": "downstream_run_01",
+  "origin_run_id": "prepare_run_02_threads64"
+}

@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "sample_id": "SRR6051182_1",
+  "run_id": "downstream_run_01",
+  "origin_run_id": "prepare_run_02_threads64",
+  "mock": false,
+  "source_hashes_match_preparation_manifest": true,
+  "preflight_uses_preparation_outputs": true,
+  "library": {
+    "total_contigs": 41915,
+    "diamond_annotated_contigs": 14559,
+    "unannotated_contigs": 27356,
+    "rna_virus_contigs": 53,
+    "categories": [
+      {
+        "category": "RNA_Virus",
+        "count": 53,
+        "percentage": 0.126,
+        "total_nt": 114708,
+        "color": "#b77464"
+      },
+      {
+        "category": "DNA_Virus",
+        "count": 25,
+        "percentage": 0.06,
+        "total_nt": 14080,
+        "color": "#E9A03B"
+      },
+      {
+        "category": "Phage",
+        "count": 20,
+        "percentage": 0.048,
+        "total_nt": 6198,
+        "color": "#F2CC8F"
+      },
+      {
+        "category": "Host",
+        "count": 11799,
+        "percentage": 28.15,
+        "total_nt": 7562376,
+        "color": "#5a7892"
+      },
+      {
+        "category": "Bacteria",
+        "count": 2116,
+        "percentage": 5.048,
+        "total_nt": 1392579,
+        "color": "#739690"
+      },
+      {
+        "category": "Fungi",
+        "count": 78,
+        "percentage": 0.186,
+        "total_nt": 32904,
+        "color": "#6B8E6E"
+      },
+      {
+        "category": "Plant",
+        "count": 108,
+        "percentage": 0.258,
+        "total_nt": 49021,
+        "color": "#84A98C"
+      },
+      {
+        "category": "Archaea",
+        "count": 6,
+        "percentage": 0.014,
+        "total_nt": 2556,
+        "color": "#9B7EBD"
+      },
+      {
+        "category": "Other",
+        "count": 55,
+        "percentage": 0.131,
+        "total_nt": 29884,
+        "color": "#8D99AE"
+      },
+      {
+        "category": "Unannotated (no nr hit)",
+        "count": 27356,
+        "percentage": 65.265,
+        "total_nt": 10704310,
+        "color": "#dce3e9"
+      },
+      {
+        "category": "ERV",
+        "count": 299,
+        "percentage": 0.713,
+        "total_nt": 191130,
+        "color": "#9AA5B1"
+      }
+    ]
+  },
+  "quality": {
+    "curves": 4,
+    "points_per_curve": [
+      50,
+      50,
+      50,
+      50
+    ]
+  },
+  "plots": 2,
+  "renderer_sha256": "349de9fef2e2c9afa77c5587263cbf5439b7906bbbde472d5d92d4b8bf81b512",
+  "sources": {
+    "assembly": {
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\plotting\\raw-case\\example_data\\assembly\\SRR6051182_1\\trinity_out.Trinity.fasta.gz",
+      "relative_path": "assembly/SRR6051182_1/trinity_out.Trinity.fasta",
+      "sha256": "237a733179092c839f5f6b49b06a60a5f881dc0378124e54ca1000892c9c2236",
+      "bytes": 22891058,
+      "packed_sha256": "ffadb20cc3d2aab9e97f09defa74790988deb658d245655fba7c24b38a039d08",
+      "origin_run_id": "prepare_run_02_threads64",
+      "relationship": "preparation output used directly by downstream preflight"
+    },
+    "annotated": {
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\plotting\\raw-case\\example_data\\diamond\\SRR6051182_1_diamond_nr.blastx.annotated.txt.gz",
+      "relative_path": "diamond/SRR6051182_1_diamond_nr.blastx.annotated.txt",
+      "sha256": "b2d2f3fef0474d67d553e3eadf891e6d33fde37aaa5f67bf063d9456ee45e355",
+      "bytes": 32326346,
+      "packed_sha256": "9486ef213a0d1d45d4d1e9e2b5f8a05926c5813ffb616c5ad3a763f7ba0ddda1",
+      "origin_run_id": "prepare_run_02_threads64",
+      "relationship": "preparation output used directly by downstream preflight"
+    },
+    "fastp_json": {
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\plotting\\raw-case\\example_data\\qc\\SRR6051182_1.fastp.json",
+      "relative_path": "qc/SRR6051182_1.fastp.json",
+      "sha256": "fd11423ace71247e5d4ab94c3795299908628a2a097310534b5a8c6ef63f0840",
+      "bytes": 100234,
+      "packed_sha256": "fd11423ace71247e5d4ab94c3795299908628a2a097310534b5a8c6ef63f0840",
+      "origin_run_id": "prepare_run_02_threads64",
+      "relationship": "preparation output used directly by downstream preflight"
+    }
+  }
+}

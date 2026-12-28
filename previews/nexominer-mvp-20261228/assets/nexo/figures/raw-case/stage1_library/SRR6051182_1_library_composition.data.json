@@ -1,0 +1,85 @@
+{
+  "total_contigs": 41915,
+  "diamond_annotated_contigs": 14559,
+  "unannotated_contigs": 27356,
+  "rna_virus_contigs": 53,
+  "categories": [
+    {
+      "category": "RNA_Virus",
+      "count": 53,
+      "percentage": 0.126,
+      "total_nt": 114708,
+      "color": "#b77464"
+    },
+    {
+      "category": "DNA_Virus",
+      "count": 25,
+      "percentage": 0.06,
+      "total_nt": 14080,
+      "color": "#E9A03B"
+    },
+    {
+      "category": "Phage",
+      "count": 20,
+      "percentage": 0.048,
+      "total_nt": 6198,
+      "color": "#F2CC8F"
+    },
+    {
+      "category": "Host",
+      "count": 11799,
+      "percentage": 28.15,
+      "total_nt": 7562376,
+      "color": "#5a7892"
+    },
+    {
+      "category": "Bacteria",
+      "count": 2116,
+      "percentage": 5.048,
+      "total_nt": 1392579,
+      "color": "#739690"
+    },
+    {
+      "category": "Fungi",
+      "count": 78,
+      "percentage": 0.186,
+      "total_nt": 32904,
+      "color": "#6B8E6E"
+    },
+    {
+      "category": "Plant",
+      "count": 108,
+      "percentage": 0.258,
+      "total_nt": 49021,
+      "color": "#84A98C"
+    },
+    {
+      "category": "Archaea",
+      "count": 6,
+      "percentage": 0.014,
+      "total_nt": 2556,
+      "color": "#9B7EBD"
+    },
+    {
+      "category": "Other",
+      "count": 55,
+      "percentage": 0.131,
+      "total_nt": 29884,
+      "color": "#8D99AE"
+    },
+    {
+      "category": "Unannotated (no nr hit)",
+      "count": 27356,
+      "percentage": 65.265,
+      "total_nt": 10704310,
+      "color": "#dce3e9"
+    },
+    {
+      "category": "ERV",
+      "count": 299,
+      "percentage": 0.713,
+      "total_nt": 191130,
+      "color": "#9AA5B1"
+    }
+  ]
+}

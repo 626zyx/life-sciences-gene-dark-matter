@@ -1,0 +1,57 @@
+{
+  "genome_id": "G_ca32d4b3ef1700272aa7e1683d26fa59",
+  "species": "G_ca32d4b3ef1700272aa7e1683d26fa59",
+  "family": "Unassigned",
+  "completeness": "UNKNOWN",
+  "nucleic_acid": "unknown",
+  "tracks": [
+    {
+      "contig_id": "TRINITY_DN861_c0_g1_i1",
+      "segment_slot": "contig",
+      "nt_length": 764,
+      "cds": [
+        {
+          "cds_id": "CDS_184fdeffcc1ce4fbb1f89520989f5006",
+          "start": 1,
+          "end": 762,
+          "strand": "-",
+          "aa_len": 254,
+          "is_rdrp": true
+        }
+      ],
+      "domains": [
+        {
+          "db": "VFAM",
+          "acc": "VFAM05884",
+          "desc": "-",
+          "aa_start": 1,
+          "aa_end": 74,
+          "nt_start": 541,
+          "nt_end": 762,
+          "evalue": "4.5e-06",
+          "color": "#9385a6",
+          "source_annotation": {
+            "aa_end": "74",
+            "aa_start": "1",
+            "conditional_domain_evalue": "2.3e-10",
+            "coordinate_system": "protein_1_based_closed",
+            "database_release": "235",
+            "full_sequence_evalue": "3.6e-06",
+            "hmm_end": "1446",
+            "hmm_start": "1376",
+            "independent_domain_evalue": "4.5e-06",
+            "ipr_acc": "",
+            "ipr_desc": "",
+            "query_coverage": "0.29133858267716534",
+            "score_or_evalue": "4.5e-06",
+            "score_type": "independent_domain_evalue",
+            "signature_acc": "VFAM05884",
+            "signature_desc": "-"
+          }
+        }
+      ]
+    }
+  ],
+  "coordinate_unit": "nt",
+  "all_hits_shown": true
+}
