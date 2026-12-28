@@ -1,0 +1,17 @@
+{
+  "accession": "NM_000518.5",
+  "gene": "HBB",
+  "molecule": "mRNA",
+  "coordinates": "1-based closed transcript-relative coordinates",
+  "cds": {
+    "start1": 51,
+    "end1": 494,
+    "strand": "+",
+    "length_nt_including_stop": 444,
+    "translation_table": 1
+  },
+  "protein_id": "NP_000509.1",
+  "translation": "MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH",
+  "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5",
+  "source_type": "public RefSeq annotation excerpt; not inferred by the demo"
+}

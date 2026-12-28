@@ -1,0 +1,30 @@
+{
+  "protein_id": "V350286944_L04_14__TRINITY_DN1815_c0_g1_i1|ORF1",
+  "aa_length": 85,
+  "coordinate_system": "protein_1_based_closed",
+  "domain_hits": [
+    {
+      "protein_id": "V350286944_L04_14__TRINITY_DN1815_c0_g1_i1|ORF1",
+      "analysis": "VFAM",
+      "database_release": "235",
+      "signature_acc": "VFAM06465",
+      "signature_desc": "-",
+      "aa_start": "2",
+      "aa_end": "82",
+      "coordinate_system": "protein_1_based_closed",
+      "query_length": "85",
+      "query_coverage": "0.9529411764705882",
+      "score_or_evalue": "9.2e-11",
+      "score_type": "independent_domain_evalue",
+      "ipr_acc": "",
+      "ipr_desc": "",
+      "hmm_start": "400",
+      "hmm_end": "480",
+      "full_sequence_evalue": "8.8e-11",
+      "conditional_domain_evalue": "2.3e-15",
+      "independent_domain_evalue": "9.2e-11",
+      "raw_record_json": "[\"VFAM06465\", \"-\", \"3971\", \"V350286944_L04_14__TRINITY_DN1815_c0_g1_i1|ORF1\", \"-\", \"85\", \"8.8e-11\", \"40.1\", \"0.7\", \"1\", \"1\", \"2.3e-15\", \"9.2e-11\", \"40.1\", \"0.7\", \"400\", \"480\", \"2\", \"82\", \"1\", \"85\", \"0.96\", \"-\"]"
+    }
+  ],
+  "all_hits_shown": true
+}

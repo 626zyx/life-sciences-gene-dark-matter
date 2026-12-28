@@ -1,0 +1,52 @@
+{
+  "protein_id": "V350286944_L04_14__TRINITY_DN104_c0_g1_i1|ORF1",
+  "aa_length": 482,
+  "coordinate_system": "protein_1_based_closed",
+  "domain_hits": [
+    {
+      "protein_id": "V350286944_L04_14__TRINITY_DN104_c0_g1_i1|ORF1",
+      "analysis": "Pfam",
+      "database_release": "37.1",
+      "signature_acc": "PF02477",
+      "signature_desc": "Nucleocapsid N protein",
+      "aa_start": "1",
+      "aa_end": "441",
+      "coordinate_system": "protein_1_based_closed",
+      "query_length": "482",
+      "query_coverage": "0.9149377593360996",
+      "score_or_evalue": "1.7E-210",
+      "score_type": "member_database_native",
+      "ipr_acc": "IPR003486",
+      "ipr_desc": "Nucleocapsid N protein",
+      "hmm_start": "",
+      "hmm_end": "",
+      "full_sequence_evalue": "",
+      "conditional_domain_evalue": "",
+      "independent_domain_evalue": "",
+      "raw_record_json": "[\"V350286944_L04_14__TRINITY_DN104_c0_g1_i1|ORF1\", \"f726de6857bfce79b13333dbc83127b3\", \"482\", \"Pfam\", \"PF02477\", \"Nucleocapsid N protein\", \"1\", \"441\", \"1.7E-210\", \"T\", \"08-12-2026\", \"IPR003486\", \"Nucleocapsid N protein\", \"-\", \"-\"]"
+    },
+    {
+      "protein_id": "V350286944_L04_14__TRINITY_DN104_c0_g1_i1|ORF1",
+      "analysis": "VFAM",
+      "database_release": "235",
+      "signature_acc": "VFAM30392",
+      "signature_desc": "-",
+      "aa_start": "1",
+      "aa_end": "482",
+      "coordinate_system": "protein_1_based_closed",
+      "query_length": "482",
+      "query_coverage": "1.0",
+      "score_or_evalue": "2.8e-190",
+      "score_type": "independent_domain_evalue",
+      "ipr_acc": "",
+      "ipr_desc": "",
+      "hmm_start": "2",
+      "hmm_end": "491",
+      "full_sequence_evalue": "2.5e-190",
+      "conditional_domain_evalue": "1.4e-194",
+      "independent_domain_evalue": "2.8e-190",
+      "raw_record_json": "[\"VFAM30392\", \"-\", \"493\", \"V350286944_L04_14__TRINITY_DN104_c0_g1_i1|ORF1\", \"-\", \"482\", \"2.5e-190\", \"634.8\", \"0.0\", \"1\", \"1\", \"1.4e-194\", \"2.8e-190\", \"634.6\", \"0.0\", \"2\", \"491\", \"1\", \"482\", \"1\", \"482\", \"0.98\", \"-\"]"
+    }
+  ],
+  "all_hits_shown": true
+}

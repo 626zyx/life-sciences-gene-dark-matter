@@ -1,0 +1,56 @@
+:host{display:block;width:100%;min-width:0;max-width:100%;container-type:inline-size}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.cn{font:13px/1.5 system-ui,"Microsoft YaHei",sans-serif;color:#34496c;padding:16px;background:white;border:1px solid #dce3ef;border-radius:12px;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:#476084;min-width:0}
+button,select{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #4167a4;outline-offset:1px}
+.summary{display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap;padding-bottom:13px;margin-bottom:15px;border-bottom:1px solid #e8edf4}
+.summary strong{font-size:22px;line-height:1.35;font-weight:600;color:#30476b}
+.summary small{font-size:12px;color:#73819a}
+.count{margin-left:auto}
+.cn-position-controls,.cn-position-range,.cn-position-range label,.cn-go-to{display:flex;align-items:center;gap:6px}
+.cn-position-controls{flex-wrap:wrap;gap:8px 14px}
+.cn-position-title{font-size:15px;margin:0;font-weight:600;color:#253c61}
+.cn-position-range{margin-left:auto;flex-wrap:wrap}
+.cn-position-range,.cn-go-to{font-size:12px}
+.cn-position-range label{font-size:11px;color:#657693;white-space:nowrap}
+.cn-position-controls :is(button,select,input){height:30px;border:1px solid #dce3ef;border-radius:6px;background:white;padding:0 8px}
+.cn-position-controls select{width:126px;font-size:12px}
+.cn-position-controls input{width:54px;appearance:textfield}
+.cn-position-controls input::-webkit-inner-spin-button{appearance:none}
+.cn-position-range button{display:grid;place-items:center;width:30px;padding:0}
+button:disabled{opacity:.35;cursor:default}
+.cn-position-controls button:not(:disabled):hover{background:#f4f7fc}
+.cn-global-chart{background:#f7f9fd;border:1px solid #e6ebf4;border-radius:8px;padding:8px 11px 5px;margin:10px 0 12px}
+.cn-map-heading,.cn-band-heading{display:flex;justify-content:space-between;align-items:center;gap:3px 6px;color:#657693;font-size:11px;flex-wrap:wrap;margin-bottom:4px}
+.cn-band-heading{margin:4px 0 2px}
+.cn-band-heading strong{font-weight:500;color:#415e91}
+.cn-original-position{font-size:12px;font-weight:600;color:#335da4;white-space:nowrap}
+.cn-visible-range:empty{display:none}
+.cn-global-chart svg{display:block;width:100%;overflow:visible}
+.cn-global-chart text{font:10px system-ui,sans-serif;fill:#657693}
+.cn-position-brush .selection{fill:#5270b8;fill-opacity:.14;stroke:#5679c2}
+.cn-position-brush .handle{fill:#5270b8}
+.cn-linked-scroll{overflow-x:auto;max-width:100%;scrollbar-width:thin;scrollbar-color:#c1cde3 transparent;padding-bottom:2px}
+.cn-linked-seq,.cn-linked-ruler{display:grid;grid-template-columns:var(--cn-side) minmax(0,1fr)}
+.cn-linked-seq .cn-side,.cn-linked-ruler .cn-side{position:sticky;left:0;z-index:3;background:white;display:flex;align-items:center;justify-content:flex-end;font-size:11px;font-weight:500;color:#5b6f8e;padding-right:10px;margin:0}
+.cn-linked-bases,.cn-col-labels{display:grid;grid-template-columns:repeat(var(--cn-count),minmax(0,1fr));min-width:0}
+.cn-col-labels{font-size:11px;color:#5b7191;line-height:23px}
+.cn-col-labels span{text-align:center;white-space:nowrap;justify-self:center}
+.cn-col-labels .is-pinned{color:#244e99;font-weight:700}
+.cn-linked-bases{border-radius:5px;background:#eaf0fb}
+.cn-seq-track-base{color:#3d557a;background:transparent;height:31px;font:14px/31px Consolas,monospace;padding:0;border:0;border-radius:3px}
+.cn-seq-track-base:hover{background:#dae6fa}
+.cn-seq-track-base.is-pin{background:#4867a3;color:white;font-weight:600}
+@container(max-width:560px){
+ .cn-position-controls{display:grid;grid-template-columns:1fr auto}
+ .cn-go-to{grid-row:1;grid-column:2}
+ .cn-position-range{grid-row:2;grid-column:1/-1;margin:0}
+ .cn-position-controls select{width:104px}
+ .count{margin:0}
+ .cn-visible-range{order:3;flex-basis:100%}
+ .cn-seq-track-base{font-size:12px}
+}
+@container(max-width:325px){.cn{padding:10px}.cn-position-controls select{width:86px}.cn-position-controls input{width:46px}}
+

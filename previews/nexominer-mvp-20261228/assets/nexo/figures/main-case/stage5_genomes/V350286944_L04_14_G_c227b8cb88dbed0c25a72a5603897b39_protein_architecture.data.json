@@ -1,0 +1,115 @@
+{
+  "genome_id": "G_c227b8cb88dbed0c25a72a5603897b39",
+  "species": "G_c227b8cb88dbed0c25a72a5603897b39",
+  "family": "Unassigned",
+  "completeness": "PARTIAL",
+  "nucleic_acid": "unknown",
+  "tracks": [
+    {
+      "contig_id": "TRINITY_DN1752_c0_g1_i1",
+      "segment_slot": "contig",
+      "nt_length": 321,
+      "cds": [
+        {
+          "cds_id": "CDS_49bd9069807f97c10e3e8565e3f0bdc4",
+          "start": 1,
+          "end": 321,
+          "strand": "+",
+          "aa_len": 107,
+          "is_rdrp": true
+        }
+      ],
+      "domains": [
+        {
+          "db": "Pfam",
+          "acc": "PF04196",
+          "desc": "RNA-dependent RNA polymerase, bunyaviral",
+          "aa_start": 3,
+          "aa_end": 106,
+          "nt_start": 7,
+          "nt_end": 318,
+          "evalue": "1.5E-12",
+          "color": "#587b93",
+          "source_annotation": {
+            "aa_end": "106",
+            "aa_start": "3",
+            "conditional_domain_evalue": "",
+            "coordinate_system": "protein_1_based_closed",
+            "database_release": "37.1",
+            "full_sequence_evalue": "",
+            "hmm_end": "",
+            "hmm_start": "",
+            "independent_domain_evalue": "",
+            "ipr_acc": "IPR007322",
+            "ipr_desc": "RNA-dependent RNA polymerase, bunyaviral",
+            "query_coverage": "0.9719626168224299",
+            "score_or_evalue": "1.5E-12",
+            "score_type": "member_database_native",
+            "signature_acc": "PF04196",
+            "signature_desc": "Bunyavirus RNA dependent RNA polymerase"
+          }
+        },
+        {
+          "db": "VFAM",
+          "acc": "VFAM06465",
+          "desc": "-",
+          "aa_start": 1,
+          "aa_end": 107,
+          "nt_start": 1,
+          "nt_end": 321,
+          "evalue": "2.6e-75",
+          "color": "#9385a6",
+          "source_annotation": {
+            "aa_end": "107",
+            "aa_start": "1",
+            "conditional_domain_evalue": "2.6e-79",
+            "coordinate_system": "protein_1_based_closed",
+            "database_release": "235",
+            "full_sequence_evalue": "2.4e-75",
+            "hmm_end": "2326",
+            "hmm_start": "2220",
+            "independent_domain_evalue": "2.6e-75",
+            "ipr_acc": "",
+            "ipr_desc": "",
+            "query_coverage": "1.0",
+            "score_or_evalue": "2.6e-75",
+            "score_type": "independent_domain_evalue",
+            "signature_acc": "VFAM06465",
+            "signature_desc": "-"
+          }
+        },
+        {
+          "db": "VFAM",
+          "acc": "VFAM20397",
+          "desc": "-",
+          "aa_start": 63,
+          "aa_end": 101,
+          "nt_start": 187,
+          "nt_end": 303,
+          "evalue": "0.00032",
+          "color": "#9385a6",
+          "source_annotation": {
+            "aa_end": "101",
+            "aa_start": "63",
+            "conditional_domain_evalue": "3.2e-08",
+            "coordinate_system": "protein_1_based_closed",
+            "database_release": "235",
+            "full_sequence_evalue": "0.00032",
+            "hmm_end": "1077",
+            "hmm_start": "1039",
+            "independent_domain_evalue": "0.00032",
+            "ipr_acc": "",
+            "ipr_desc": "",
+            "query_coverage": "0.3644859813084112",
+            "score_or_evalue": "0.00032",
+            "score_type": "independent_domain_evalue",
+            "signature_acc": "VFAM20397",
+            "signature_desc": "-"
+          }
+        }
+      ]
+    }
+  ],
+  "coordinate_unit": "nt",
+  "all_hits_shown": true
+}

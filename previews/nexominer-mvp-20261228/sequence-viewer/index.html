@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原序列查看器 · 本地联调</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f9fd;color:#293e60;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(820px,calc(100% - 32px));margin:clamp(22px,7vh,76px) auto}h1{font-size:24px;margin:0 0 8px}p{margin:4px 0 20px;color:#647693}
+details{padding:14px 16px;background:white;border:1px solid #dce3ef;border-radius:10px;margin:20px 0}summary{cursor:pointer;font-weight:600}
+label{display:block;margin-top:14px}textarea{display:block;resize:vertical;width:100%;font:13px/1.6 Consolas,monospace;color:#263e67;margin:6px 0 10px;border:1px solid #dce3ef;border-radius:7px;padding:10px;overflow-wrap:anywhere}
+button{font:inherit;font-size:13px;border:1px solid #ccd8eb;background:#fff;color:#345682;cursor:pointer;padding:7px 13px;border-radius:7px}
+button:first-of-type{background:#405f9e;color:#fff;border-color:#405f9e}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+#message{font-size:13px;color:#a84431;margin:10px 0 0}#message:empty{display:none}small{color:#667791}code{font-family:Consolas,monospace}
+</style>
+<main>
+ <h1>原序列查看器</h1>
+ <p>在本地查看序列和已有评分。更换输入后可检查首尾位置、翻页和拖选。</p>
+ <dna-sequence-viewer id="viewer"></dna-sequence-viewer>
+ <details>
+  <summary>更换输入或评分记录</summary>
+  <label>原序列正文<textarea id="sequence" rows="4" spellcheck="false" autocomplete="off"></textarea></label>
+  <label>对应的单条评分记录（可选）<textarea id="record" rows="4" spellcheck="false" autocomplete="off"></textarea></label>
+  <small>用整条序列对应的评分记录。留空时只显示原序列。这里不会发起评分请求。</small>
+  <div class="actions">
+   <button type="button" id="render">显示结果</button>
+   <button type="button" id="without">仅显示原序列</button>
+   <button type="button" id="reset">恢复示例</button>
+  </div>
+  <p id="message" role="alert"></p>
+ </details>
+ <small>本页使用随包提供的合成样例和历史评分。接入自己的页面只需要加载 D3、查看器脚本和同目录的样式。</small>
+</main>
+<script src="./d3.min.js"></script>
+<script src="./sequence-viewer.js"></script>
+<script src="./example.js"></script>
+<script>
+ const viewer=document.getElementById('viewer');
+ const input=document.getElementById('sequence');
+ const record=document.getElementById('record');
+ const message=document.getElementById('message');
+ function render(){
+   message.textContent='';
+   try{
+     const sequence=input.value;
+     viewer.setData(sequence);
+     if(record.value.trim()) viewer.setData(sequence,JSON.parse(record.value));
+   }catch(e){message.textContent=e instanceof SyntaxError?'评分记录必须是一个 JSON 对象。':e.message}
+ }
+ function reset(){
+   input.value=exampleSequence;
+   record.value=JSON.stringify(exampleScore,null,2);
+   render();viewer.goTo(10);
+ }
+ input.addEventListener('input',()=>{record.value=''});
+ document.getElementById('render').onclick=render;
+ document.getElementById('without').onclick=()=>{record.value='';render()};
+ document.getElementById('reset').onclick=reset;
+ reset();
+</script>
+</html>

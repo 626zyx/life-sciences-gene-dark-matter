@@ -1,0 +1,79 @@
+{
+  "genome_id": "V350286944_L04_14::194540::g1",
+  "sample_id": "V350286944_L04_14",
+  "virus_name": "Nairobi sheep disease virus",
+  "family": "Nairoviridae",
+  "status": "COMPLETE",
+  "expected_segments": 3,
+  "observed_segments": 3,
+  "total_length_nt": 18635,
+  "group_verdict": "single_per_segment",
+  "join_confidence": "high",
+  "nucleic_acid_type": "",
+  "baltimore_group": "",
+  "slots": [
+    {
+      "segment_slot": "L",
+      "assembled_nt": 12061,
+      "members": [
+        {
+          "contig_id": "TRINITY_DN954_c0_g1_i1",
+          "contig_length": 12061,
+          "role": "primary",
+          "reference_accession": "NC_034387.1",
+          "reference_protein": "NC_034387.1__segL__cds1",
+          "product": "RNA-dependent RNA polymerase",
+          "ref_start": 1,
+          "ref_end": 3991,
+          "ref_locus_length": 3991,
+          "identity": 98.1,
+          "coverage": 100.0,
+          "has_rdrp": true,
+          "meandepth": 1415.1
+        }
+      ]
+    },
+    {
+      "segment_slot": "M",
+      "assembled_nt": 5017,
+      "members": [
+        {
+          "contig_id": "TRINITY_DN1156_c1_g2_i1",
+          "contig_length": 5017,
+          "role": "primary",
+          "reference_accession": "NC_034391.1",
+          "reference_protein": "NC_034391.1__segM__cds1",
+          "product": "glycoprotein precursor",
+          "ref_start": 1,
+          "ref_end": 1627,
+          "ref_locus_length": 1627,
+          "identity": 95.8,
+          "coverage": 100.0,
+          "has_rdrp": false,
+          "meandepth": 1703.57
+        }
+      ]
+    },
+    {
+      "segment_slot": "S",
+      "assembled_nt": 1557,
+      "members": [
+        {
+          "contig_id": "TRINITY_DN104_c0_g1_i1",
+          "contig_length": 1557,
+          "role": "primary",
+          "reference_accession": "NC_034386.1",
+          "reference_protein": "NC_034386.1__segS__cds1",
+          "product": "nucleocapsid",
+          "ref_start": 1,
+          "ref_end": 482,
+          "ref_locus_length": 482,
+          "identity": 98.5,
+          "coverage": 100.0,
+          "has_rdrp": false,
+          "meandepth": 1522.63
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "genome_id": "G_f8b153eadfed105b9c40a92445d3fe2d",
+  "species": "Uukuvirus dabieshanense",
+  "family": "Phenuiviridae",
+  "completeness": "PARTIAL",
+  "nucleic_acid": "ssRNA(-); ssRNA(+/-)",
+  "tracks": [
+    {
+      "contig_id": "TRINITY_DN893_c0_g1_i1",
+      "segment_slot": "节段 L · 主片段",
+      "nt_length": 6511,
+      "cds": [
+        {
+          "cds_id": "CDS_b461174bc521f619c4d29dfc6c5eed5c",
+          "start": 2,
+          "end": 6478,
+          "strand": "+",
+          "aa_len": 2158,
+          "is_rdrp": true
+        }
+      ],
+      "domains": [
+        {
+          "db": "Pfam",
+          "acc": "PF15518",
+          "desc": "RNA-directed RNA polymerase L, N-terminal",
+          "aa_start": 91,
+          "aa_end": 235,
+          "nt_start": 272,
+          "nt_end": 706,
+          "evalue": "2.0E-15",
+          "color": "#587b93",
+          "source_annotation": {
+            "aa_end": "235",
+            "aa_start": "91",
+            "conditional_domain_evalue": "",
+            "coordinate_system": "protein_1_based_closed",
+            "database_release": "37.1",
+            "full_sequence_evalue": "",
+            "hmm_end": "",
+            "hmm_start": "",
+            "independent_domain_evalue": "",
+            "ipr_acc": "IPR029124",
+            "ipr_desc": "RNA-directed RNA polymerase L, N-terminal",
+            "query_coverage": "0.06719184430027804",
+            "score_or_evalue": "2.0E-15",
+            "score_type": "member_database_native",
+            "signature_acc": "PF15518",
+            "signature_desc": "L protein N-terminus"
+          }
+        },
+        {
+          "db": "Pfam",
+          "acc": "PF12603",
+          "desc": "RNA-directed RNA polymerase L, PA-C-like domain",
+          "aa_start": 236,
+          "aa_end": 439,
+          "nt_start": 707,
+          "nt_end": 1318,
+          "evalue": "4.1E-19",
+          "color": "#587b93",
+          "source_annotation": {
+            "aa_end": "439",
+            "aa_start": "236",
+            "conditional_domain_evalue": "",
+            "coordinate_system": "protein_1_based_closed",
+            "database_release": "37.1",
+            "full_sequence_evalue": "",
+            "hmm_end": "",
+            "hmm_start": "",
+            "independent_domain_evalue": "",
+            "ipr_acc": "IPR022531",
+            "ipr_desc": "RNA-directed RNA polymerase L, PA-C-like domain",
+            "query_coverage": "0.09453197405004633",
+            "score_or_evalue": "4.1E-19",
+            "score_type": "member_database_native",
+            "signature_acc": "PF12603",
+            "signature_desc": "RNA-directed RNA polymerase L, PA-C-like domain"
+          }
+        },
+        {
+          "db": "Pfam",
+          "acc": "PF04196",
+          "desc": "RNA-dependent RNA polymerase, bunyaviral",
+          "aa_start": 624,
+          "aa_end": 1314,
+          "nt_start": 1871,
+          "nt_end": 3943,
+          "evalue": "6.3E-133",
+          "color": "#587b93",
+          "source_annotation": {
+            "aa_end": "1314",
+            "aa_start": "624",
+            "conditional_domain_evalue": "",
+            "coordinate_system": "protein_1_based_closed",
+            "database_release": "37.1",
+            "full_sequence_evalue": "",
+            "hmm_end": "",
+            "hmm_start": "",
+            "independent_domain_evalue": "",
+            "ipr_acc": "IPR007322",
+            "ipr_desc": "RNA-dependent RNA polymerase, bunyaviral",
+            "query_coverage": "0.32020389249304915",
+            "score_or_evalue": "6.3E-133",
+            "score_type": "member_database_native",
+            "signature_acc": "PF04196",
+            "signature_desc": "Bunyavirus RNA dependent RNA polymerase"
+          }
+        },
+        {
+          "db": "ProSiteProfiles",
+          "acc": "PS50525",
+          "desc": "RNA-directed RNA polymerase, negative-strand RNA virus",
+          "aa_start": 991,
+          "aa_end": 1185,
+          "nt_start": 2972,
+          "nt_end": 3556,
+          "evalue": "23.057497",
+          "color": "#628d83",
+          "source_annotation": {
+            "aa_end": "1185",
+            "aa_start": "991",
+            "conditional_domain_evalue": "",
+            "coordinate_system": "protein_1_based_closed",
+            "database_release": "2023_05",
+            "full_sequence_evalue": "",
+            "hmm_end": "",
+            "hmm_start": "",
+            "independent_domain_evalue": "",
+            "ipr_acc": "IPR007099",
+            "ipr_desc": "RNA-directed RNA polymerase, negative-strand RNA virus",
+            "query_coverage": "0.09036144578313253",
+            "score_or_evalue": "23.057497",
+            "score_type": "member_database_native",
+            "signature_acc": "PS50525",
+            "signature_desc": "RdRp of negative ssRNA viruses with segmented genomes catalytic domain profile."
+          }
+        },
+        {
+          "db": "VFAM",
+          "acc": "VFAM40927",
+          "desc": "-",
+          "aa_start": 9,
+          "aa_end": 2140,
+          "nt_start": 26,
+          "nt_end": 6421,
+          "evalue": "0",
+          "color": "#9385a6",
+          "source_annotation": {
+            "aa_end": "2140",
+            "aa_start": "9",
+            "conditional_domain_evalue": "0",
+            "coordinate_system": "protein_1_based_closed",
+            "database_release": "235",
+            "full_sequence_evalue": "0",
+            "hmm_end": "2451",
+            "hmm_start": "363",
+            "independent_domain_evalue": "0",
+            "ipr_acc": "",
+            "ipr_desc": "",
+            "query_coverage": "0.9879518072289156",
+            "score_or_evalue": "0",
+            "score_type": "independent_domain_evalue",
+            "signature_acc": "VFAM40927",
+            "signature_desc": "-"
+          }
+        },
+        {
+          "db": "VFAM",
+          "acc": "VFAM30407",
+          "desc": "-",
+          "aa_start": 895,
+          "aa_end": 1252,
+          "nt_start": 2684,
+          "nt_end": 3757,
+          "evalue": "3.2e-10",
+          "color": "#9385a6",
+          "source_annotation": {
+            "aa_end": "1252",
+            "aa_start": "895",
+            "conditional_domain_evalue": "3.2e-14",
+            "coordinate_system": "protein_1_based_closed",
+            "database_release": "235",
+            "full_sequence_evalue": "1.9e-10",
+            "hmm_end": "1178",
+            "hmm_start": "831",
+            "independent_domain_evalue": "3.2e-10",
+            "ipr_acc": "",
+            "ipr_desc": "",
+            "query_coverage": "0.16589434661723818",
+            "score_or_evalue": "3.2e-10",
+            "score_type": "independent_domain_evalue",
+            "signature_acc": "VFAM30407",
+            "signature_desc": "-"
+          }
+        }
+      ]
+    },
+    {
+      "contig_id": "TRINITY_DN1047_c0_g1_i1",
+      "segment_slot": "节段 S · 主片段",
+      "nt_length": 1754,
+      "cds": [
+        {
+          "cds_id": "CDS_55b02b8a4b5e7b3a044631779e476a5b",
+          "start": 1,
+          "end": 261,
+          "strand": "-",
+          "aa_len": 87,
+          "is_rdrp": false
+        },
+        {
+          "cds_id": "CDS_e229aa2ef9091bcf9c5619f62a49b2fe",
+          "start": 673,
+          "end": 1497,
+          "strand": "-",
+          "aa_len": 274,
+          "is_rdrp": false
+        }
+      ],
+      "domains": [
+        {
+          "db": "Pfam",
+          "acc": "PF05733",
+          "desc": "Nucleocapsid, Phlebovirus/Tenuivirus",
+          "aa_start": 39,
+          "aa_end": 250,
+          "nt_start": 748,
+          "nt_end": 1383,
+          "evalue": "2.8E-40",
+          "color": "#587b93",
+          "source_annotation": {
+            "aa_end": "250",
+            "aa_start": "39",
+            "conditional_domain_evalue": "",
+            "coordinate_system": "protein_1_based_closed",
+            "database_release": "37.1",
+            "full_sequence_evalue": "",
+            "hmm_end": "",
+            "hmm_start": "",
+            "independent_domain_evalue": "",
+            "ipr_acc": "IPR009522",
+            "ipr_desc": "Nucleocapsid, Phlebovirus/Tenuivirus",
+            "query_coverage": "0.7737226277372263",
+            "score_or_evalue": "2.8E-40",
+            "score_type": "member_database_native",
+            "signature_acc": "PF05733",
+            "signature_desc": "Tenuivirus/Phlebovirus nucleocapsid protein"
+          }
+        },
+        {
+          "db": "VFAM",
+          "acc": "VFAM16820",
+          "desc": "-",
+          "aa_start": 22,
+          "aa_end": 269,
+          "nt_start": 691,
+          "nt_end": 1434,
+          "evalue": "6.7e-76",
+          "color": "#9385a6",
+          "source_annotation": {
+            "aa_end": "269",
+            "aa_start": "22",
+            "conditional_domain_evalue": "1.7e-80",
+            "coordinate_system": "protein_1_based_closed",
+            "database_release": "235",
+            "full_sequence_evalue": "5.8e-76",
+            "hmm_end": "361",
+            "hmm_start": "113",
+            "independent_domain_evalue": "6.7e-76",
+            "ipr_acc": "",
+            "ipr_desc": "",
+            "query_coverage": "0.9051094890510949",
+            "score_or_evalue": "6.7e-76",
+            "score_type": "independent_domain_evalue",
+            "signature_acc": "VFAM16820",
+            "signature_desc": "-"
+          }
+        }
+      ]
+    },
+    {
+      "contig_id": "TRINITY_DN1047_c0_g1_i2",
+      "segment_slot": "节段 S · 补片段",
+      "nt_length": 450,
+      "cds": [
+        {
+          "cds_id": "CDS_91a5b436f89b3c89f2c1dc8eaadee67c",
+          "start": 3,
+          "end": 449,
+          "strand": "-",
+          "aa_len": 149,
+          "is_rdrp": false
+        }
+      ],
+      "domains": []
+    }
+  ],
+  "coordinate_unit": "nt",
+  "all_hits_shown": true
+}

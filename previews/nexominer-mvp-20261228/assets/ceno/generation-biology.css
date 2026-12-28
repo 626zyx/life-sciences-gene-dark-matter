@@ -1,0 +1,528 @@
+/* Generation interpretation extends the existing CENO coordinate reader. */
+ceno-biology {
+  --cn-bio-ink:#2c3e5a;
+  --cn-bio-muted:#677791;
+  --cn-bio-line:#e3e8f1;
+  --cn-bio-blue:#516e9b;
+  --cn-bio-blue-soft:#dbe5f3;
+  --cn-bio-purple:#7157a6;
+  --cn-bio-purple-soft:#e8e0f4;
+  display:block;
+  width:100%;
+  min-width:0;
+  color:var(--cn-bio-ink);
+  font:12px/1.6 var(--sans,Arial,sans-serif);
+  container-type:inline-size;
+}
+ceno-biology *, .cn-bio-drawer * { box-sizing:border-box; }
+ceno-biology .cn-bio-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(205px,30%); gap:16px; align-items:start; }
+ceno-biology .cn-bio-sequence-pane { min-width:0; }
+ceno-biology[data-mode="generation"] .cn-bio-layout { grid-template-columns:minmax(0,1fr); }
+ceno-biology[data-mode="generation"] .cn-bio-foot { margin-top:10px; }
+.cn-answer-card:has(ceno-biology[data-mode="generation"]) { margin-bottom:8px!important; }
+.cn-answer-card:has(ceno-biology[data-mode="generation"]) > .reply-tool-tag { display:none; }
+.cn-answer-card:has(ceno-biology[data-mode="generation"]) > .mini-fig { margin-bottom:0; }
+.cn-answer-card:has(ceno-biology[data-mode="generation"]) > .mini-fig > section { padding:12px; }
+.cn-answer-card:has(ceno-biology[data-mode="generation"]) + .cn-followups { margin-top:8px; }
+ceno-biology .cn-bio-layout .cn-bio-summary { font-size:10.5px; gap:4px 7px; }
+ceno-biology ceno-fold-view { display:block; min-width:0; padding:6px 0 0 16px; border-left:1px solid var(--cn-bio-line); }
+ceno-biology .cn-fold-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; line-height:20px; }
+ceno-biology .cn-fold-heading strong { font-size:12px; font-weight:500; }
+ceno-biology .cn-fold-heading button { border:0; background:none; font:19px/20px Arial,sans-serif; color:#6a7b94; padding:0 4px; cursor:pointer; }
+ceno-biology .cn-fold-subtitle { color:#7a8699; font-size:10px; }
+ceno-biology .cn-fold-canvas { position:relative; height:250px; width:100%; overflow:hidden; display:grid; place-items:center; color:#7a8699; font-size:11px; }
+ceno-biology .cn-fold-canvas canvas { max-width:100%; }
+ceno-biology .cn-fold-readout { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:22px; font-size:10.5px; color:#677791; font-variant-numeric:tabular-nums; }
+ceno-biology .cn-fold-readout strong { font-weight:500; color:#354d70; }
+ceno-biology .cn-fold-legend { display:flex; justify-content:space-between; align-items:center; gap:3px; font-size:9px; color:#728099; white-space:nowrap; margin-top:3px; }
+ceno-biology .cn-fold-legend i { display:inline-block; width:8px; height:8px; border-radius:1px; }
+ceno-biology .cn-fold-footer { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; font-size:10px; color:#8792a5; }
+ceno-biology .cn-fold-footer button { font:inherit; color:#526b92; border:0; background:none; padding:0; cursor:pointer; }
+@container(max-width:550px) {
+ ceno-biology .cn-bio-layout { grid-template-columns:minmax(0,1fr); gap:12px; }
+ ceno-biology ceno-fold-view { padding:12px 0 0; border-left:0; border-top:1px solid var(--cn-bio-line); }
+ ceno-biology .cn-fold-canvas { height:240px; }
+ ceno-biology .cn-fold-legend { justify-content:flex-start; gap:7px; }
+}
+ceno-biology [hidden], .cn-bio-drawer [hidden] { display:none!important; }
+ceno-biology .cn-bio-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:9px 18px;
+  flex-wrap:wrap;
+  margin:0 0 8px;
+}
+.cn ceno-biology .cn-bio-top .cn-viewer-choices { margin:0; }
+.cn ceno-biology .cn-position-controls .cn-viewer-choices { margin:0; }
+.cn ceno-biology .cn-bio-top .cn-viewer-choices button { padding-block:4px; }
+ceno-biology .cn-bio-summary {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:4px 10px;
+  font-size:11px;
+  color:var(--cn-bio-muted);
+  font-variant-numeric:tabular-nums;
+}
+ceno-biology .cn-bio-summary b,
+ceno-biology .cn-bio-summary strong { font-weight:550; color:var(--cn-bio-ink); }
+ceno-biology .cn-bio-summary small { font-size:11px; color:var(--cn-bio-muted); }
+.cn ceno-biology .cn-window-view .cn-position-controls { margin:0 0 6px; }
+.cn ceno-biology .cn-bio-view .cn-col-labels {
+  display:block;
+  position:relative;
+  height:23px;
+}
+.cn ceno-biology .cn-bio-view .cn-col-labels span {
+  position:absolute;
+  transform:translateX(-50%);
+}
+ceno-biology .cn-bio-range-bar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px 12px;
+  margin:2px 0 6px;
+  color:#536c92;
+  font-size:11px;
+  font-variant-numeric:tabular-nums;
+}
+ceno-biology .cn-bio-range-bar button {
+  border:0;
+  background:transparent;
+  padding:1px 0;
+  color:#335b97;
+  font:inherit;
+  cursor:pointer;
+}
+ceno-biology .cn-bio-range-bar button:hover { text-decoration:underline; text-underline-offset:3px; }
+.cn ceno-biology .cn-linked-scroll { padding:4px 0; overflow:visible; }
+ceno-biology .cn-bio-row {
+  display:grid;
+  grid-template-columns:var(--cn-side,62px) minmax(0,1fr);
+  align-items:stretch;
+  margin-top:5px;
+}
+.cn ceno-biology .cn-bio-row .cn-side {
+  font-size:11px;
+  font-weight:400;
+  color:#5b6f8e;
+  line-height:1.35;
+  padding-right:6px;
+  white-space:nowrap;
+}
+.cn ceno-biology .cn-bio-row .cn-side small { font:10px/1.2 Arial,sans-serif; color:#7e8a9f; }
+ceno-biology .cn-bio-grid {
+  display:grid;
+  grid-template-columns:repeat(var(--cn-count),minmax(0,1fr));
+  grid-auto-flow:row;
+  align-items:stretch;
+  min-width:0;
+  min-height:25px;
+  background:#f7f9fc;
+  border-radius:3px;
+  position:relative;
+}
+ceno-biology .cn-bio-grid > button {
+  position:relative;
+  min-width:0;
+  min-height:0;
+  height:25px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  appearance:none;
+  cursor:pointer;
+  text-align:center;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:clip;
+  font:12px/25px Consolas,'SFMono-Regular','Liberation Mono',monospace;
+  font-variant-numeric:tabular-nums;
+  transition:filter .12s ease;
+}
+ceno-biology .cn-bio-grid > button:hover { filter:brightness(.96); }
+ceno-biology .cn-bio-grid > button:focus-visible {
+  outline:2px solid #7294ca;
+  outline-offset:-2px;
+  z-index:2;
+}
+ceno-biology .cn-bio-grid > .cn-bio-base {
+  color:#3d557a;
+  background:#eaf0fb;
+  font:13px/27px Consolas,monospace;
+  height:27px;
+}
+ceno-biology .cn-bio-grid > .cn-bio-base:hover:not(.is-active) { background:#dae6fa;filter:none; }
+ceno-biology .cn-bio-grid > .cn-bio-base.is-active,
+ceno-biology .cn-bio-grid > .cn-bio-base[aria-pressed=true] {
+  background:#4867a3;
+  color:white;
+  border-radius:3px;
+  font-weight:600;
+  z-index:1;
+}
+ceno-biology .cn-bio-grid > .cn-bio-base.is-generated { background:#ece5f9; color:#644889; }
+ceno-biology .cn-bio-grid > .cn-bio-base.is-generated:hover:not(.is-active) { background:#e1d4f6; }
+ceno-biology .cn-bio-grid > .cn-bio-base.is-generated.is-active { background:#7157a6; color:white; }
+ceno-biology .cn-bio-grid > .cn-bio-feature {
+  grid-row:1;
+  color:#38567e;
+  background:#d7e2f0;
+  border-radius:3px;
+  font:11px/25px var(--sans,Arial,sans-serif);
+  text-overflow:ellipsis;
+  padding-inline:5px;
+}
+ceno-biology .cn-bio-grid > .cn-bio-feature.is-active,
+ceno-biology .cn-bio-grid > .cn-bio-feature[aria-pressed=true] {
+  background:#c6d7ed;
+  box-shadow:inset 0 0 0 1.5px #7294ca;
+}
+ceno-biology .cn-bio-grid > .cn-bio-aa {
+  grid-row:1;
+  background:color-mix(in srgb,var(--aa-color) 48%,white);
+  color:#34435b;
+  box-shadow:inset -1px 0 #fff;
+  font-weight:550;
+}
+ceno-biology .cn-bio-grid > .cn-bio-aa.is-active,
+ceno-biology .cn-bio-grid > .cn-bio-aa[aria-pressed=true] {
+  box-shadow:inset 0 0 0 1.5px #7157a6;
+  z-index:1;
+}
+ceno-biology .cn-bio-empty {
+  grid-column:1/-1;
+  align-self:center;
+  justify-self:start;
+  padding-left:7px;
+  color:#8792a5;
+  font-size:10px;
+  line-height:27px;
+}
+ceno-biology .cn-bio-dense .cn-bio-base,
+ceno-biology .cn-bio-dense .cn-bio-base span,
+ceno-biology.cn-bio-dense .cn-bio-base,
+ceno-biology.cn-bio-dense .cn-bio-base span,
+ceno-biology .cn-bio-compact-aa .cn-bio-aa,
+ceno-biology .cn-bio-compact-aa .cn-bio-aa span,
+ceno-biology.cn-bio-compact-aa .cn-bio-aa,
+ceno-biology .cn-bio-aa.cn-bio-compact-aa { font-size:0!important; }
+ceno-biology .cn-bio-dense .cn-bio-base,
+ceno-biology.cn-bio-dense .cn-bio-base {
+  background:#eaf0fb;
+  height:23px;
+  align-self:center;
+}
+ceno-biology .cn-bio-dense .cn-bio-base.is-active,
+ceno-biology.cn-bio-dense .cn-bio-base.is-active { background:#4867a3;box-shadow:inset 0 0 0 1px #4867a3; }
+ceno-biology .cn-bio-dense .cn-bio-grid > .cn-bio-base:not(.is-active) { background:#cbdcf3; }
+ceno-biology .cn-bio-dense .cn-bio-grid > .cn-bio-base.is-generated:not(.is-active) { background:#c8b6eb; }
+ceno-biology .cn-bio-dense .cn-bio-base.is-generated.is-active { background:#7157a6;box-shadow:inset 0 0 0 1px #7157a6; }
+ceno-biology .cn-bio-compact-aa .cn-bio-aa,
+ceno-biology.cn-bio-compact-aa .cn-bio-aa { background:var(--aa-color); box-shadow:none; }
+ceno-biology .cn-bio-compact-aa .cn-bio-aa.is-active { box-shadow:inset 0 0 0 1.5px #3a4d6b; }
+ceno-biology .cn-bio-readout {
+  display:flex;
+  align-items:center;
+  gap:4px 13px;
+  flex-wrap:wrap;
+  min-height:31px;
+  margin-top:5px;
+  padding:5px 9px;
+  border-radius:5px;
+  background:#f5f7fb;
+  color:#65758e;
+  font-size:11px;
+  font-variant-numeric:tabular-nums;
+}
+ceno-biology .cn-bio-readout strong,
+ceno-biology .cn-bio-readout b { font-weight:550; color:#3c5275; }
+ceno-biology .cn-bio-readout code { font:12px Consolas,monospace; color:#4f5c77; }
+ceno-biology .cn-bio-foot {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:6px 14px;
+  margin-top:7px;
+}
+ceno-biology .cn-bio-foot button {
+  border:0;
+  background:none;
+  padding:2px 0;
+  font-size:11px;
+  color:#526b92;
+  cursor:pointer;
+}
+ceno-biology .cn-bio-foot button:hover { text-decoration:underline; text-underline-offset:3px; }
+ceno-biology .cn-bio-foot .cn-bio-color-key { display:flex; align-items:center; gap:2px; margin-right:auto; }
+ceno-biology .cn-bio-color-key i { width:5px; height:9px; display:inline-block; }
+ceno-biology .cn-bio-color-key span { margin-left:4px; }
+ceno-biology .cn-bio-note,
+.cn .mini-fig ceno-biology p.cn-bio-note {
+  margin:10px 0 0;
+  color:#728099;
+  font-size:11px;
+  line-height:1.7;
+}
+ceno-biology .cn-bio-note b { color:#53647f; font-weight:500; }
+
+/* The nonmodal detail drawer is mounted under body, outside the CENO card. */
+.cn-bio-drawer {
+  --cn-bio-ink:#2c3e5a;
+  --cn-bio-muted:#677791;
+  --cn-bio-line:#e3e8f1;
+  width:min(450px,100vw);
+  max-width:100vw;
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  display:flex;
+  flex-direction:column;
+  border:0;
+  border-left:1px solid var(--cn-bio-line);
+  box-shadow:-8px 0 30px rgba(12,22,43,.08);
+  z-index:78;
+  color:var(--cn-bio-ink);
+  background:#fff;
+  border-left-color:var(--cn-bio-line);
+  font:12px/1.65 var(--sans,Arial,sans-serif);
+}
+.cn-bio-drawer .asset-drawer-head { padding:20px 22px 15px; flex:0 0 auto; }
+.cn-bio-drawer .cn-bio-current-orf { display:block; font-size:10px; color:#526f9a; }
+.cn-bio-drawer .asset-drawer-head h2 { font-size:17px; line-height:1.5; color:var(--cn-bio-ink); }
+.cn-bio-drawer .asset-drawer-head small { font-size:11px; color:var(--cn-bio-muted); }
+.cn-bio-drawer .asset-drawer-body { padding:0 22px 22px; min-width:0; min-height:0; flex:1 1 auto; overflow-y:auto; overscroll-behavior:contain; }
+.cn-bio-drawer .asset-drawer-body p { margin:0 0 12px; font-size:12px; line-height:1.75; }
+.cn-bio-drawer .asset-drawer-body h3 { font-size:12px; font-weight:550; margin:20px 0 10px; color:#425979; }
+.cn-bio-drawer button,
+.cn-bio-drawer a { font:inherit; }
+.cn-bio-drawer button { cursor:pointer; }
+.cn-bio-drawer button:focus-visible,
+.cn-bio-drawer a:focus-visible { outline:2px solid #7294ca; outline-offset:2px; }
+.cn-bio-drawer a { color:#486997; text-underline-offset:3px; overflow-wrap:anywhere; }
+.cn-bio-drawer dl.cn-bio-kv {
+  display:grid;
+  grid-template-columns:87px minmax(0,1fr);
+  gap:8px 11px;
+  margin:0 0 17px;
+  font-size:12px;
+}
+.cn-bio-drawer .cn-bio-kv dt { color:var(--cn-bio-muted); }
+.cn-bio-drawer .cn-bio-kv dd { margin:0; min-width:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.cn-bio-drawer .cn-bio-protein-grid {
+  display:grid;
+  grid-template-columns:repeat(20,minmax(0,1fr));
+  gap:2px;
+  margin:12px 0;
+  min-width:0;
+}
+.cn-bio-drawer .cn-bio-protein-grid button {
+  min-width:0;
+  min-height:0;
+  height:26px;
+  border:0;
+  border-radius:2px;
+  padding:0;
+  font:11px/26px Consolas,'SFMono-Regular',monospace;
+  color:#34435b;
+  background:color-mix(in srgb,var(--aa-color) 48%,white);
+}
+.cn-bio-drawer .cn-bio-protein-grid button.is-active,
+.cn-bio-drawer .cn-bio-protein-grid button[aria-pressed=true] { box-shadow:inset 0 0 0 1.5px #7157a6; }
+.cn-bio-drawer .cn-bio-protein-grid button:hover { filter:brightness(.96); }
+.cn-bio-drawer .cn-bio-table {
+  border-collapse:collapse;
+  width:100%;
+  table-layout:auto;
+  margin:12px 0 16px;
+  font-size:11px;
+  font-variant-numeric:tabular-nums;
+}
+.cn-bio-drawer div.cn-bio-table { overflow-x:auto; }
+.cn-bio-drawer .cn-bio-table table { border-collapse:collapse; width:100%; font:inherit; }
+.cn-bio-drawer .cn-bio-table th,
+.cn-bio-drawer .cn-bio-table td {
+  padding:8px 5px;
+  border-bottom:1px solid var(--cn-bio-line);
+  text-align:left;
+  vertical-align:middle;
+  font-weight:400;
+  overflow-wrap:anywhere;
+}
+.cn-bio-drawer .cn-bio-table th { color:var(--cn-bio-muted); background:#f7f9fc; }
+.cn-bio-drawer .cn-bio-table tr.is-active td { background:#f0f4fb; color:#38567e; }
+.cn-bio-drawer .cn-bio-table td button {
+  border:0;
+  background:none;
+  padding:0;
+  color:#486997;
+  text-align:inherit;
+  font:inherit;
+}
+.cn-bio-drawer .cn-bio-table td button:hover { text-decoration:underline; }
+.cn-bio-drawer .cn-bio-mono {
+  display:block;
+  min-width:0;
+  max-width:100%;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:break-all;
+  margin:12px 0;
+  padding:11px 12px;
+  background:#f5f7fb;
+  border-radius:5px;
+  color:#435977;
+  font:11px/1.9 Consolas,'SFMono-Regular','Liberation Mono',monospace;
+}
+.cn-bio-drawer .cn-bio-file-actions {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px 12px;
+  margin:13px 0;
+}
+.cn-bio-drawer .cn-bio-file-actions button {
+  border:1px solid #dce3ef;
+  border-radius:5px;
+  background:white;
+  color:#46638d;
+  font-size:11px;
+  line-height:1.5;
+  padding:5px 9px;
+}
+.cn-bio-drawer .cn-bio-file-actions button:hover { background:#f4f7fc; }
+.cn-bio-drawer .cn-bio-drawer-footer { flex:0 0 auto; margin:0; padding:12px 22px max(12px,env(safe-area-inset-bottom)); border-top:1px solid var(--cn-bio-line); background:#fff; }
+.cn-bio-drawer .cn-bio-evidence {
+  padding:13px 0;
+  border-top:1px solid var(--cn-bio-line);
+  font-size:11px;
+  color:var(--cn-bio-muted);
+  line-height:1.75;
+}
+.cn-bio-drawer .cn-bio-evidence:first-child { border-top:0; padding-top:0; }
+.cn-bio-drawer .cn-bio-evidence strong { color:#435977; font-weight:550; }
+.cn-bio-drawer .cn-bio-evidence p,
+.cn-bio-drawer .asset-drawer-body p.cn-bio-note { font-size:11px; color:var(--cn-bio-muted); }
+.cn-bio-drawer .cn-bio-evidence summary { cursor:pointer; color:#526b92; }
+.cn-bio-drawer .cn-bio-evidence .cn-bio-mono { font-size:10px; }
+.cn-bio-drawer .cn-bio-color-legend { margin:18px 0; }
+.cn-bio-drawer .cn-bio-color-legend > div { display:grid; grid-template-columns:14px 1fr 130px; gap:10px; align-items:center; padding:7px 0; }
+.cn-bio-drawer .cn-bio-color-legend i { width:14px; height:14px; border-radius:2px; }
+.cn-bio-drawer .cn-bio-color-legend code { font:12px Consolas,monospace; color:#53647f; }
+
+@container(max-width:540px) {
+  ceno-biology .cn-bio-top { gap:8px 10px; }
+  ceno-biology .cn-bio-summary { font-size:10.5px; gap:3px 7px; }
+  ceno-biology .cn-bio-readout { gap:4px 9px; padding:7px 8px; }
+  ceno-biology .cn-bio-foot { gap:6px 13px; }
+  ceno-biology .cn-bio-grid > .cn-bio-feature { font-size:10px; }
+}
+@container(max-width:390px) {
+  ceno-biology .cn-bio-top { align-items:flex-start; }
+  ceno-biology .cn-bio-summary { flex-basis:100%; justify-content:flex-start; }
+  .cn ceno-biology .cn-bio-row .cn-side { font-size:10px; padding-right:5px; }
+  ceno-biology .cn-bio-range-bar { gap:4px 7px; font-size:10px; }
+  ceno-biology .cn-bio-range-bar button { font-size:10px; }
+  ceno-biology .cn-bio-grid > button { font-size:11px; }
+  ceno-biology .cn-bio-readout { font-size:10.5px; }
+  ceno-biology .cn-bio-foot { justify-content:flex-start; gap:7px 12px; }
+  ceno-biology .cn-bio-foot button { font-size:10.5px; }
+  ceno-biology .cn-bio-note,
+  .cn .mini-fig ceno-biology p.cn-bio-note { font-size:10.5px; }
+}
+@media(max-width:480px) {
+  .cn-bio-drawer .asset-drawer-head { padding:17px 16px 13px; }
+  .cn-bio-drawer .asset-drawer-body { padding:0 16px 18px; }
+  .cn-bio-drawer .asset-drawer-head h2 { font-size:16px; }
+  .cn-bio-drawer dl.cn-bio-kv { grid-template-columns:76px minmax(0,1fr); gap:7px 8px; font-size:11px; }
+  .cn-bio-drawer .cn-bio-table th,
+  .cn-bio-drawer .cn-bio-table td { padding:8px 3px; font-size:10.5px; }
+  .cn-bio-drawer .cn-bio-protein-grid { gap:1px; }
+  .cn-bio-drawer .cn-bio-protein-grid button { font-size:10px; height:27px; line-height:27px; }
+}
+@media(pointer:coarse) {
+  ceno-biology .cn-bio-foot button,
+  ceno-biology .cn-bio-range-bar button { min-height:32px; }
+  .cn-bio-drawer .cn-bio-file-actions button { min-height:38px; }
+  .cn-bio-drawer .cn-bio-protein-grid { grid-template-columns:repeat(10,minmax(0,1fr)); gap:3px; }
+  .cn-bio-drawer .cn-bio-protein-grid button { height:33px; line-height:33px; font-size:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  ceno-biology .cn-bio-grid > button { transition:none; }
+}
+
+/* Keep the complete nucleotide result and continuation boundary visible. */
+ceno-biology .cn-bio-sequence-summary { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:3px; font-size:10.5px; color:#77869a; }
+ceno-biology .cn-bio-sequence-summary button { font:12px/1.6 var(--sans,Arial,sans-serif); color:#385373; border:0; background:none; padding:0; cursor:pointer; }
+ceno-biology .cn-bio-sequence-summary b { font-weight:550; }
+ceno-biology .cn-bio-origin-key { display:flex; align-items:center; flex-wrap:wrap; gap:3px 14px; margin:3px 0 0; font-size:10.5px; color:#6f7f96; }
+ceno-biology .cn-bio-origin-key .cn-bio-range-bar { margin:0 0 0 auto; }
+ceno-biology .cn-bio-origin-key .cn-bio-range-bar button { color:#335b97; }
+ceno-biology .cn-bio-origin-key > * { display:inline-flex; align-items:center; gap:5px; }
+ceno-biology .cn-bio-origin-key button { border:0; background:none; padding:0; font:inherit; color:#395d93; cursor:pointer; }
+ceno-biology .cn-bio-origin-key i { width:8px; height:8px; display:inline-block; border-radius:1px; background:#cbdcf3; }
+ceno-biology .cn-bio-origin-key .is-generated { background:#c8b6eb; }
+ceno-biology .cn-bio-origin-key [data-bio-region="generated"] { color:#7157a6; }
+ceno-biology .cn-bio-origin-key button:hover,ceno-biology .cn-bio-sequence-summary button:hover { text-decoration:underline; text-underline-offset:3px; }
+ceno-biology .cn-bio-summary { justify-content:flex-start; margin-top:5px; }
+ceno-biology .cn-bio-continuation-boundary { position:absolute; top:-4px; bottom:-4px; border-left:1.5px dashed #7157a6; pointer-events:none; z-index:3; }
+.cn-bio-drawer .cn-bio-dna-block { padding:8px 6px; background:#f5f8fc; border-radius:4px; margin-bottom:14px; }
+.cn-bio-drawer .cn-bio-dna-line { display:grid; grid-template-columns:27px minmax(0,1fr) 27px; align-items:baseline; gap:4px; font:10px/2.2 Consolas,monospace; color:#8290a3; }
+.cn-bio-drawer .cn-bio-dna-line > span:last-child { text-align:right; }
+.cn-bio-drawer .cn-bio-dna-line code { font:inherit; color:#3d5577; white-space:pre-wrap; overflow-wrap:anywhere; }
+.cn-bio-drawer .cn-bio-dna-block:has(.is-generated) { background:#f4f0fb; }
+.cn-bio-drawer .cn-bio-dna-line.is-generated code { color:#7157a6; }
+
+/* Sequence controls belong to the left pane; the structure uses the full right column. */
+.cn ceno-biology .cn-position-controls { display:grid; grid-template-columns:86px minmax(0,1fr) auto; grid-template-areas:"candidate range jump"; align-items:center; gap:6px; margin:0 0 9px; }
+ceno-biology .cn-bio-candidate-picker { grid-area:candidate; position:relative; min-width:0; }
+.cn ceno-biology .cn-bio-candidate-picker select:not(.sel-raw),
+.cn ceno-biology .cn-bio-candidate-picker button.ctl-dd.as-input { width:86px!important; min-width:0!important; max-width:86px!important; height:30px; min-height:30px; border:1px solid #dfe5ef; border-radius:5px; background:#fff; color:#526382; padding:4px 8px; font:11px var(--sans,Arial,sans-serif); }
+.cn ceno-biology .cn-position-controls .cn-position-range { grid-area:range; justify-self:end; justify-content:flex-end; flex-wrap:nowrap; margin:0; gap:4px; }
+.cn ceno-biology .cn-position-range label { font-size:10px; gap:5px; }
+.cn ceno-biology .cn-position-range select:not(.sel-raw),
+.cn ceno-biology .cn-position-range button.ctl-dd.as-input { width:86px!important; min-width:0!important; max-width:86px!important; flex-basis:86px!important; padding:4px 7px; font-size:11px; }
+.cn ceno-biology .cn-position-range button[data-pan] { width:26px; flex-basis:26px; }
+.cn ceno-biology .cn-position-controls .cn-go-to { grid-area:jump; margin:0; gap:4px; }
+.cn ceno-biology .cn-go-to input { width:44px; padding:0 4px; font-size:11px; }
+.cn ceno-biology .cn-go-to button { font-size:11px; padding:0 5px; }
+ceno-biology .cn-bio-origin-key [data-bio-region="input"] { color:#526f96; }
+ceno-biology .cn-bio-foot { gap:6px 12px; }
+ceno-biology .cn-bio-foot button { white-space:nowrap; }
+.cn-bio-drawer .cn-bio-table code { font:12px Consolas,monospace; color:#425c80; }
+.cn-bio-drawer .cn-bio-coordinate-note { color:var(--cn-bio-muted); font-size:10px; margin:3px 0 14px; }
+.cn-bio-drawer .cn-bio-translation-section { margin:0 0 20px; }
+.cn-bio-drawer .cn-bio-translation-section h3 { display:flex; align-items:baseline; justify-content:space-between; margin:0 0 7px; font-size:12px; }
+.cn-bio-drawer .cn-bio-translation-section h3 span { color:var(--cn-bio-muted); font-size:10px; font-weight:400; }
+.cn-bio-drawer .cn-bio-translation .cn-bio-table { margin:0; border:1px solid var(--cn-bio-line); border-radius:4px; }
+.cn-bio-drawer .cn-bio-translation .cn-bio-table th,
+.cn-bio-drawer .cn-bio-translation .cn-bio-table td { padding:7px 8px; line-height:1.5; }
+.cn-bio-drawer .cn-bio-translation .cn-bio-table tbody tr:last-child td { border-bottom:0; }
+.cn-bio-drawer .cn-bio-translation-parameters td:first-child { width:31%; color:var(--cn-bio-muted); white-space:nowrap; }
+.cn-bio-drawer .cn-bio-translation-comparison th:not(:first-child),
+.cn-bio-drawer .cn-bio-translation-comparison td:not(:first-child),
+.cn-bio-drawer .cn-bio-translation-boundary th,
+.cn-bio-drawer .cn-bio-translation-boundary td,
+.cn-bio-drawer .cn-bio-codon-table th,
+.cn-bio-drawer .cn-bio-codon-table td { text-align:center; white-space:nowrap; }
+.cn-bio-drawer .cn-bio-translation .cn-bio-codon-table { max-height:none; overflow-x:auto; }
+.cn-bio-drawer .cn-bio-codon-table thead th { position:sticky; top:0; z-index:1; box-shadow:0 1px var(--cn-bio-line); }
+.cn-bio-drawer .cn-bio-codon-table tr.is-boundary td { background:#f2edf8; color:#654d90; }
+.cn-bio-drawer .cn-bio-codon-table:focus-visible { outline:2px solid #7294ca; outline-offset:2px; }
+@media(max-width:480px) {
+ .cn-bio-drawer .cn-bio-translation .cn-bio-table th,
+ .cn-bio-drawer .cn-bio-translation .cn-bio-table td { padding:7px 5px; }
+}
+@container(max-width:550px) {
+ .cn ceno-biology .cn-position-controls { grid-template-columns:1fr auto; grid-template-areas:"candidate jump" "range range"; gap:6px; }
+ .cn ceno-biology .cn-position-controls .cn-position-range { justify-self:end; justify-content:flex-end; }
+ ceno-biology .cn-bio-foot { gap:6px 10px; }
+}

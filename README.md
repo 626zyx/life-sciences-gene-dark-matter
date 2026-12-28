@@ -1,3 +1,5 @@
+[NexoMiner 主案例 MVP（2026-12-28）](https://626zyx.github.io/life-sciences-gene-dark-matter/previews/nexominer-mvp-20261228/mvp.html?nexo=home#chat)
+
 # 生命科学（基因+暗物质）
 
 [进入平台](https://626zyx.github.io/life-sciences-gene-dark-matter/#chat) · [基因序列分析](https://626zyx.github.io/life-sciences-gene-dark-matter/?gene=home#chat) · [病毒暗物质挖掘](https://626zyx.github.io/life-sciences-gene-dark-matter/?nexo=home#chat)

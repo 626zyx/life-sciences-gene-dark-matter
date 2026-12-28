@@ -1,0 +1,141 @@
+/* Stage actions stay with the process; result cards keep their file labels. */
+#view nexo-process .nxd-step-tail:has(.nxd-stage-icon){display:flex;align-items:center;justify-content:flex-end;gap:1px;align-self:center;line-height:1}
+#view nexo-process .nxd-step-tail .nxd-stage-icon{display:inline-grid;position:relative;place-items:center;isolation:isolate;flex:none;width:32px;height:32px;padding:0;border-radius:8px;color:#66768c;background:none;box-shadow:none;text-decoration:none;transition:color .14s ease}
+#view nexo-process .nxd-step-tail .nxd-stage-icon::before{position:absolute;z-index:-1;content:"";inset:3px;border-radius:7px;transition:background .15s ease}
+#view nexo-process .nxd-step-tail .nxd-stage-icon .nxd-icon{width:15.5px;height:15.5px;stroke-width:1.75}
+#view nexo-process .nxd-step-tail .nxd-stage-icon:is(:hover,:focus-visible,.nxd-reading){color:#315d98;text-decoration:none!important}
+#view nexo-process .nxd-step-tail .nxd-stage-icon:is(:hover,:focus-visible)::before{background:#f0f4fa}
+#view nexo-process .nxd-step-tail .nxd-stage-icon.nxd-reading::before{background:#e8eff9}
+#view nexo-process .nxd-step-tail .nxd-stage-icon:is(:hover,:focus-visible){z-index:3}
+.nxd-stage-icon:after{position:absolute;z-index:5;right:0;bottom:calc(100% + 4px);pointer-events:none;content:attr(data-tip);border-radius:5px;padding:5px 9px;color:#fff;background:#233248;font:400 12px/1.5 Inter,"Microsoft YaHei",sans-serif;white-space:nowrap;opacity:0;visibility:hidden}
+.nxd-stage-icon:focus-visible:after{opacity:1;visibility:visible}
+@media(hover:hover){
+ .nxd-stage-icon:hover:after{visibility:visible;opacity:1;transition:opacity .1s .28s,visibility 0s .28s}
+}
+@media(pointer:coarse){
+ #view nexo-process .nxd-step-tail .nxd-stage-icon{width:44px;height:44px}
+ #view nexo-process .nxd-step-tail:has(.nxd-stage-icon){gap:0}
+ #view nexo-process .nxd-step-tail .nxd-stage-icon::before{inset:7px}
+}
+@container nexo-task (max-width:520px){
+ .nxd-process .nxd-step-content{display:contents}
+ .nxd-process .nxd-step-content b{grid-row:1;grid-column:2;line-height:22px}
+ .nxd-process .nxd-step-content small{grid-row:2;grid-column:2/-1}
+ .nxd-process .nxd-step-tail{grid-row:1;grid-column:3}
+ .nxd-process .nxd-steps>li:has(.nxd-stage-icon) .nxd-step-content b{align-self:center}
+ .nxd-process .nxd-steps>li:has(.nxd-stage-icon) .nxd-step-dot{align-self:center;margin-top:0}
+}
+@container nexo-task (max-width:250px){
+ .nxd-process .nxd-step-content b{grid-column:2/-1}
+ .nxd-process .nxd-step-tail{grid-column:2/-1;grid-row:3;text-align:left;justify-content:flex-start}
+ .nxd-stage-icon:after{right:auto;left:0}
+}
+
+#nexo-result-drawer .nxd-picture{box-sizing:border-box;padding:0 16px 16px;width:100%;min-width:0;background:#fff;color:#17273c;font:14px/1.5 Inter,"Microsoft YaHei",sans-serif}
+#nexo-result-drawer .nxd-picture .nxd-head{position:sticky;top:0;z-index:1;box-sizing:border-box;min-height:55px;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px 36px 9px 1px;background:white}
+.nxd-picture .nxd-head b{font-size:16px;font-weight:600}
+.nxd-picture p{margin:0;color:#536274;font-size:13px;padding:0 0 13px 1px;border-bottom:1px solid #e4e9ef}
+.nxd-picture .nxd-head a{font:500 13px/20px Inter,"Microsoft YaHei",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;color:#355487;text-decoration:none;gap:6px;border:1px solid #ccd6e3;border-radius:7px;background:white;padding:5px 10px}
+.nxd-picture .nxd-head a:hover{background:#eff4fa}
+.nxd-picture [hidden]{display:none!important}
+.nxd-picture-body{display:grid;place-items:center;min-height:130px;padding-top:10px;color:#536274}
+.nxd-picture-body img{display:block;width:100%;height:auto;min-width:0;max-width:100%;margin:auto}
+@media(max-width:650px){
+ #nexo-result-drawer .nxd-picture{padding:0 8px 12px}
+ .nxd-picture .nxd-head a{padding:4px 6px;font-size:12px}
+ .nxd-picture .nxd-head b{font-size:14px}
+ .nxd-picture p{font-size:12px}
+}
+/* Switch between figures within one stage, using the shared drawer. */
+.nxd-image-tabs{display:flex;gap:22px;border-bottom:1px solid #dfe6f0;margin:0 0 12px}
+.nxd-image-tabs button{appearance:none;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;font:500 14px/1.55 "Microsoft YaHei",sans-serif;color:#526478;padding:7px 1px 10px}
+.nxd-image-tabs button[aria-selected=true]{color:#294f89;font-weight:600;border-color:#355d96}
+.nxd-image-tabs small{font-size:12px;margin-left:4px;font-variant-numeric:tabular-nums}
+.nxd-image-tabs button:hover{color:#244f89}
+.nxd-image-tabs+div p{border:0;padding:0 0 6px}
+.nxd-image-pick{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 0 5px}
+.nxd-image-pick select{min-width:0;flex:1 1 205px;max-width:100%;border:1px solid #d9e0ea;color:#1f354c;border-radius:7px;background:#fff;font:13px/1.5 Consolas,monospace;padding:0 8px;height:34px}
+.nxd-image-pick>div{display:flex;align-items:center;gap:6px;margin-left:auto}
+.nxd-image-pick button{font:21px/1 Arial,sans-serif;cursor:pointer;border:1px solid #d9e0ea;border-radius:7px;width:32px;height:32px;background:white;color:#294f89}
+.nxd-image-pick button:hover:not(:disabled){background:#edf3fa}
+.nxd-image-pick button:disabled{color:#acb7c5;cursor:default}
+.nxd-image-pick output{font:13px/1.5 "Segoe UI",sans-serif;min-width:48px;text-align:center;font-variant-numeric:tabular-nums;color:#506275}
+.nxd-image-labels{font-size:12px;line-height:1.8;text-align:center;border-top:1px solid #e4e9ef;margin-top:12px;padding:10px 0;color:#526478}
+@container nexo-task (min-width:435px) and (max-width:520px){
+ #view nexo-process .nxd-file-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #view nexo-process .nxd-file-card .nxd-open-file{grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:5px 2px;padding:10px 9px}
+ #view nexo-process .nxd-file-card .nxd-open-file .nxd-file-glyph{grid-column:1;grid-row:1}
+ #view nexo-process .nxd-file-card .nxd-open-file b{grid-column:1/-1;grid-row:2;font-size:13px}
+ #view nexo-process .nxd-file-card .nxd-open-file small{grid-column:1/-1;grid-row:3;font-size:11px}
+ #view nexo-process .nxd-file-card .nxd-open-file>.nxd-icon:last-child{grid-column:2;grid-row:1}
+}
+
+/* Scientific figures in the existing drawer. */
+#nexo-result-drawer .nxd-picture{container-type:inline-size;container-name:nexo-pictures}
+.nxd-picture .nxd-image-tabs{gap:21px;margin:0 0 13px;align-items:flex-end}
+.nxd-picture .nxd-image-tabs button{box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#5e6e82;white-space:nowrap;min-height:40px;padding:6px 0 9px;border:0;border-bottom:2px solid transparent}
+.nxd-picture .nxd-image-tabs button[aria-selected=true]{font-weight:600;color:#284d82;border-bottom-color:#355d94}
+.nxd-picture .nxd-image-tabs small{display:inline-block;margin-left:0;background:#eff2f6;color:#53647b;border-radius:5px;padding:0 5px;line-height:18px;font-size:11px;font-weight:500}
+.nxd-picture .nxd-image-tabs [aria-selected=true] small{color:#305785;background:#e9f0fa}
+.nxd-picture .nxd-scope{font-size:13px;line-height:1.7;color:#526278}
+.nxd-picture .nxd-picture-body{grid-template-columns:minmax(0,1fr);padding:10px 0 0}
+.nxd-picture .nxd-image-pick select{font:13px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.1px}
+@container nexo-pictures (max-width:410px){
+ .nxd-picture .nxd-image-tabs{gap:14px}
+ .nxd-picture .nxd-image-tabs button{font-size:12px}
+ .nxd-picture .nxd-image-pick select{font-size:12px;flex-basis:180px}
+ .nxd-picture .nxd-scope{font-size:12px}
+ .nxd-picture .nxd-image-pick button{height:30px;width:30px}
+}
+@container nexo-pictures (max-width:300px){
+ .nxd-picture .nxd-image-tabs{gap:8px;flex-wrap:wrap}
+ .nxd-picture .nxd-image-tabs button{font-size:12px}
+}
+
+/* Same fine-lined grid symbol in the stage toolbar and each delivery. */
+#view nexo-process .nxd-file-grid .nxd-file-card .nxd-open-file{
+ display:grid;grid-template-columns:17px minmax(0,1fr) 14px;grid-template-rows:auto auto;
+ align-content:center;gap:5px 8px;padding:15px 14px;min-height:76px
+}
+#view nexo-process .nxd-file-grid .nxd-open-file .nxd-file-glyph{
+ grid-column:1;grid-row:1;display:grid;align-self:center;place-items:center;
+ width:17px;height:17px;color:#59718f;background:none;border-radius:0;margin:0;padding:0
+}
+#view nexo-process .nxd-file-grid .nxd-open-file .nxd-file-glyph .nxd-icon{width:16px;height:16px;stroke-width:1.75}
+#view nexo-process .nxd-file-grid .nxd-open-file b{grid-column:2;grid-row:1;line-height:1.4;align-self:center}
+#view nexo-process .nxd-file-grid .nxd-open-file small{grid-column:2/-1;grid-row:2;overflow-wrap:anywhere;color:#67768b}
+#view nexo-process .nxd-file-grid .nxd-open-file>.nxd-icon:last-child{
+ grid-column:3;grid-row:1;align-self:center;width:14px;height:14px;color:#8390a4
+}
+#view nexo-process .nxd-file-grid .nxd-open-file:is(:hover,.nxd-reading) .nxd-file-glyph{color:#285794}
+@container nexo-task (min-width:435px) and (max-width:615px){
+ #view nexo-process .nxd-file-grid .nxd-file-card .nxd-open-file{padding:11px 8px;gap:5px 4px;grid-template-columns:16px minmax(0,1fr) 12px;min-height:66px}
+ #view nexo-process .nxd-file-grid .nxd-open-file small{grid-column:1/-1;text-align:left;font-size:11px}
+ #view nexo-process .nxd-file-grid .nxd-open-file b{font-size:13px}
+ #view nexo-process .nxd-file-grid .nxd-open-file>.nxd-icon:last-child{width:12px;height:12px}
+}
+@container nexo-task (max-width:434px){
+ #view nexo-process .nxd-file-grid .nxd-file-card .nxd-open-file{padding:10px 12px;min-height:60px;gap:3px 7px}
+}
+
+.nxd-picture #nx-img-panel[data-chart=completeness] .nxd-picture-body{padding:17px 0 6px}
+/* Keep the drawer previews smaller than the available space. Downloads are unaffected. */
+.nxd-picture .nxd-picture-body img{
+  display:block;justify-self:center;margin-inline:auto;min-width:0;
+  width:auto;height:auto;object-fit:contain;
+  /* Narrow drawers use up to 94% for legibility. Desktop previews use 81%. */
+  max-width:min(var(--nxd-preview-limit,800px),clamp(81%,calc(50% + 170px),94%));
+  max-height:clamp(560px,67dvh,660px)
+}
+.nxd-picture #nx-img-panel[data-chart=completeness]{--nxd-preview-limit:500px}
+
+/* Authored SVG previews remain readable within the existing image drawer. */
+.nxd-picture #nx-img-panel[data-static=true] .nxd-picture-body img{
+  max-width:min(760px,98%);max-height:none
+}
+.nxd-picture #nx-img-panel[data-chart=coverage] .nxd-image-pick{padding-top:13px}
+
+
+.nxd-picture #nx-img-panel{--nxd-preview-limit:630px}
+.nxd-picture #nx-img-panel[data-chart=tracks]{--nxd-preview-limit:665px}
+.nxd-picture #nx-img-panel[data-chart=completeness]{--nxd-preview-limit:500px}

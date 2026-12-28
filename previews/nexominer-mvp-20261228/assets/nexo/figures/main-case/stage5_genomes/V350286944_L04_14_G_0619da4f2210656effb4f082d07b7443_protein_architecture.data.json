@@ -1,0 +1,27 @@
+{
+  "genome_id": "G_0619da4f2210656effb4f082d07b7443",
+  "species": "G_0619da4f2210656effb4f082d07b7443",
+  "family": "Unassigned",
+  "completeness": "UNKNOWN",
+  "nucleic_acid": "unknown",
+  "tracks": [
+    {
+      "contig_id": "TRINITY_DN210_c0_g2_i1",
+      "segment_slot": "contig",
+      "nt_length": 250,
+      "cds": [
+        {
+          "cds_id": "CDS_f569a4c6ae0349a1ce1ac572a3f2a1e2",
+          "start": 2,
+          "end": 250,
+          "strand": "+",
+          "aa_len": 83,
+          "is_rdrp": true
+        }
+      ],
+      "domains": []
+    }
+  ],
+  "coordinate_unit": "nt",
+  "all_hits_shown": true
+}
