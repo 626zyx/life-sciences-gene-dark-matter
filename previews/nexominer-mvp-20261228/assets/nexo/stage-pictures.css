@@ -1,5 +1,7 @@
 /* Stage actions stay with the process; result cards keep their file labels. */
-#view nexo-process .nxd-step-tail:has(.nxd-stage-icon){display:flex;align-items:center;justify-content:flex-end;gap:1px;align-self:center;line-height:1}
+#view nexo-process .nxd-step-tail:has(.nxd-stage-icon){display:grid;grid-template-columns:32px 32px;align-items:center;justify-content:end;gap:1px;align-self:center;line-height:1}
+#view nexo-process .nxd-step-tail .nxd-stage-icon{grid-row:1;grid-column:1}
+#view nexo-process .nxd-step-tail .nxd-picture-link{grid-column:2}
 #view nexo-process .nxd-step-tail .nxd-stage-icon{display:inline-grid;position:relative;place-items:center;isolation:isolate;flex:none;width:32px;height:32px;padding:0;border-radius:8px;color:#66768c;background:none;box-shadow:none;text-decoration:none;transition:color .14s ease}
 #view nexo-process .nxd-step-tail .nxd-stage-icon::before{position:absolute;z-index:-1;content:"";inset:3px;border-radius:7px;transition:background .15s ease}
 #view nexo-process .nxd-step-tail .nxd-stage-icon .nxd-icon{width:15.5px;height:15.5px;stroke-width:1.75}
@@ -14,7 +16,7 @@
 }
 @media(pointer:coarse){
  #view nexo-process .nxd-step-tail .nxd-stage-icon{width:44px;height:44px}
- #view nexo-process .nxd-step-tail:has(.nxd-stage-icon){gap:0}
+ #view nexo-process .nxd-step-tail:has(.nxd-stage-icon){grid-template-columns:44px 44px;gap:0}
  #view nexo-process .nxd-step-tail .nxd-stage-icon::before{inset:7px}
 }
 @container nexo-task (max-width:520px){
