@@ -7483,8 +7483,6 @@ html[data-mvp-skin] #view .chat-flow .turn-me .turn-b:has(>.nxd-request){
 .nxd-detail-nav>.nxd-link{flex:none;white-space:nowrap;font-size:12px;padding:0}
 .nxd-detail-heading{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:13px 0 3px}
 .nxd-detail-heading .nxd-id{margin:0;font:600 16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink)}
-.nxd-file-only{font-size:12px;color:var(--ink-3);white-space:nowrap}
-.nxd-file-only{margin-left:8px}
 .nxd-detail>.nxd-fields{margin:4px 0 10px}
 .nxd-detail .nxd-fields>div{padding:8px 0;grid-template-columns:minmax(102px,28%) minmax(0,1fr);gap:10px;align-items:start;min-width:0}
 .nxd-detail .nxd-fields dd{min-width:0;white-space:normal;word-break:normal;overflow-wrap:anywhere;color:var(--ink-2)}
@@ -39206,7 +39204,7 @@ if(!window.NexoDrawer){
         return '<code class="nxd-seq-key">'+html(k)+'</code>'+note;
       }
       if(x?.__nexoHidden)return '<span class="nxd-raw-value nxd-private-value">演示版未展示</span>';
-      if(x?.__nexoFile)return '<span class="nxd-raw-value">'+html(x.__nexoFile)+'</span><span class="nxd-file-only">仅文件名</span>';
+      if(x?.__nexoFile)return '<span class="nxd-raw-value">'+html(x.__nexoFile)+'</span>';
       if(Array.isArray(x)&&x.length){
         if(k==='rdrp_regions')return '<span class="nxd-raw-value">有记录</span>';
         return '<ul class="nxd-raw-items">'+x.map((item,i)=>'<li>'+valueSpan('nxd-raw-value',k+'[]',item,fields.numberText(source?.[k]||x,i))+'</li>').join('')+'</ul>';
