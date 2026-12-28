@@ -56,31 +56,6 @@
   },
   "plots": [
     {
-      "stage": "preparation",
-      "id": "read_quality",
-      "title": "读段质量",
-      "selector_label": "SRR6051182_1",
-      "paths": {
-        "png": "stage0_preparation/SRR6051182_1_read_quality.png",
-        "svg": "stage0_preparation/SRR6051182_1_read_quality.svg",
-        "data": "stage0_preparation/SRR6051182_1_read_quality.data.json"
-      },
-      "source_keys": [
-        "fastp_json"
-      ],
-      "statistics": {
-        "curves": 4,
-        "points_per_curve": [
-          50,
-          50,
-          50,
-          50
-        ]
-      },
-      "draw_method": "Matplotlib line plots of saved fastp mean quality; no smoothing",
-      "font": "Microsoft YaHei"
-    },
-    {
       "stage": "discovery",
       "id": "library_composition",
       "title": "文库组成",

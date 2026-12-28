@@ -91,16 +91,8 @@
       }
     ]
   },
-  "quality": {
-    "curves": 4,
-    "points_per_curve": [
-      50,
-      50,
-      50,
-      50
-    ]
-  },
-  "plots": 2,
+  "preparation_figure_enabled": false,
+  "plots": 1,
   "renderer_sha256": "349de9fef2e2c9afa77c5587263cbf5439b7906bbbde472d5d92d4b8bf81b512",
   "sources": {
     "assembly": {

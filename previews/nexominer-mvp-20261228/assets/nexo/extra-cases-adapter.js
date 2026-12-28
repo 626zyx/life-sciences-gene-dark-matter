@@ -38,8 +38,8 @@
     return previous(key,value);
   };
   const definitions={
-    noreads:{sourceLabel:'真实运行 · 未提供 reads',range:'27 条组装记录；最终 8 / 12 / 8',
-      note:'来源：无 reads 独立运行。可查看组装与最终三表；候选、阶段蛋白及逐条评估明细未随包提供。'},
+    noreads:{sourceLabel:'同一样本 · 未提供 reads',range:'27 条组装记录；最终 8 / 12 / 8',
+      note:'来源：主案例同一样本的无 reads 独立运行。可查看组装与最终三表；候选、阶段蛋白及逐条评估明细未随包提供。'},
     raw:{sourceLabel:'真实运行 · 最终结果待验证',range:'预处理、60 候选、63 映射、65 蛋白',
       note:'来源：SRR6051182 原始双端 reads 运行。可查看预处理与中间结果；本包尚未提供最终交付。'}
   };

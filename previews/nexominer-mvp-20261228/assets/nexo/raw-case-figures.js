@@ -7,18 +7,6 @@ window.NexoExtraCaseFigures.push({
   "baseUrl": "./figures/raw-case/",
   "assetVersion": "raw-d20fc2be9645",
   "stages": {
-    "preparation": [
-      {
-        "id": "read_quality",
-        "figure": "read_quality",
-        "label": "读段质量",
-        "title": "读段质量",
-        "scope": "",
-        "preview": "stage0_preparation/SRR6051182_1_read_quality.svg",
-        "download": "stage0_preparation/SRR6051182_1_read_quality.png",
-        "description": "读段质量，SRR6051182_1"
-      }
-    ],
     "discovery": [
       {
         "id": "library_composition",
