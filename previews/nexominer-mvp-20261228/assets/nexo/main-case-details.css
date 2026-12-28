@@ -22,11 +22,13 @@
 #nexo-result-drawer .nxd-record-block>h4{margin:0 0 14px;color:#293c57;font-size:14px;font-weight:600}
 #nexo-result-drawer .nxd-record-annotations{border-top:1px solid #e5eaf0;padding-top:22px}
 #nexo-result-drawer .nxd-record-annotations>.nxd-detail-section:first-of-type{margin-top:0}
-#nexo-result-drawer .nxd-seq-panel{margin-top:26px;border:1px solid #e1e7ef;border-radius:10px;background:#fff;overflow:hidden}
-#nexo-result-drawer .nxd-seq-panel>summary{display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;list-style:none;color:#293c57;font-size:14px;font-weight:600}
+#nexo-result-drawer .nxd-seq-panel{margin:18px 0 24px;border:1px solid #ceddea;border-radius:10px;background:#fff;overflow:hidden}
+#nexo-result-drawer .nxd-seq-panel>summary{display:flex;align-items:center;gap:12px;padding:15px 16px;background:#f1f6fb;cursor:pointer;list-style:none;color:#293c57;font-size:14px;font-weight:600}
 #nexo-result-drawer .nxd-seq-panel>summary::-webkit-details-marker{display:none}
+#nexo-result-drawer .nxd-seq-kind{display:grid;place-items:center;width:34px;height:34px;flex:none;background:#fff;border:1px solid #d6e3ef;border-radius:8px;color:#426c91;font:600 11px ui-monospace,Consolas,monospace;letter-spacing:.5px}
+#nexo-result-drawer .nxd-seq-heading{display:flex;flex-direction:column;gap:4px;min-width:0}
 #nexo-result-drawer .nxd-seq-summary{font-size:12px;font-weight:400;color:#6c7788}
-#nexo-result-drawer .nxd-seq-toggle{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;font-weight:400;color:#536985;white-space:nowrap}
+#nexo-result-drawer .nxd-seq-toggle{display:flex;align-items:center;gap:8px;margin-left:auto;padding:6px 10px;background:#fff;border:1px solid #d8e3ee;border-radius:6px;font-size:12px;font-weight:400;color:#536985;white-space:nowrap}
 #nexo-result-drawer .nxd-seq-toggle::after{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-3px}
 #nexo-result-drawer .nxd-seq-panel[open]>.nxd-seq-content{border-top:1px solid #e8edf3}
 #nexo-result-drawer .nxd-seq-panel .nxd-seq-collapse{display:none}

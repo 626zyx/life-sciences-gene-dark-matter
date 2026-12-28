@@ -52,8 +52,11 @@
       summary=valid(record.rdrp_aa_seq)?count(record.rdrp_aa_seq.length)+' aa':'氨基酸序列';
       content=block('RdRp 氨基酸序列',record.rdrp_aa_seq,'aa','展示本条 RdRp 的氨基酸序列，坐标从 1 开始。');
     }
-    return '<details class="nxd-seq-panel"><summary><span>序列正文</span><span class="nxd-seq-summary">'+html(summary)+
-      '</span><span class="nxd-seq-toggle"><span class="nxd-seq-expand">展开</span><span class="nxd-seq-collapse">收起</span></span></summary>'+
+    const kind=key==='rdrps'?'AA':'NT';
+    const kindLabel=key==='rdrps'?'氨基酸':key==='contigs'?'核酸与蛋白':'核酸';
+    return '<details class="nxd-seq-panel"><summary><span class="nxd-seq-kind" aria-hidden="true">'+kind+'</span>'+
+      '<span class="nxd-seq-heading"><span>序列正文</span><span class="nxd-seq-summary">'+kindLabel+' · '+html(summary)+
+      '</span></span><span class="nxd-seq-toggle"><span class="nxd-seq-expand">展开</span><span class="nxd-seq-collapse">收起</span></span></summary>'+
       '<div class="nxd-seq-content">'+(mock?'<p class="nxd-seq-note nxd-seq-mock">演示占位序列：N／X 仅用于展示界面，不代表本次分析的真实核酸或蛋白序列。</p>':'')+content+'</div></details>';
   }
   root.NexoSequenceViewer={render};
