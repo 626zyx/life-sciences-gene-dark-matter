@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "mock": true,
+  "cases": {
+    "noreads": {
+      "plots": 31,
+      "stages": {
+        "discovery": 1,
+        "assembly": 2,
+        "annotation": 28
+      },
+      "all_sources_inside_fixture": true,
+      "all_svgs_visibly_marked": true,
+      "all_data_json_marked": true
+    },
+    "raw": {
+      "plots": 69,
+      "stages": {
+        "assembly": 1,
+        "annotation": 65,
+        "export": 3
+      },
+      "all_sources_inside_fixture": true,
+      "all_svgs_visibly_marked": true,
+      "all_data_json_marked": true
+    }
+  }
+}

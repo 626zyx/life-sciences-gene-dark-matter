@@ -1,0 +1,77 @@
+{
+  "genome_id": "V350286944_L04_14::1608046::g1",
+  "sample_id": "V350286944_L04_14",
+  "virus_name": "Dabieshan Tick Virus",
+  "family": "Phenuiviridae",
+  "status": "COMPLETE",
+  "expected_segments": 2,
+  "observed_segments": 2,
+  "total_length_nt": 8715,
+  "group_verdict": "tileable",
+  "join_confidence": "high",
+  "nucleic_acid_type": "",
+  "baltimore_group": "",
+  "slots": [
+    {
+      "segment_slot": "L",
+      "assembled_nt": 6511,
+      "members": [
+        {
+          "contig_id": "TRINITY_DN893_c0_g1_i1",
+          "contig_length": 6511,
+          "role": "primary",
+          "reference_accession": "NC_078095.1",
+          "reference_protein": "NC_078095.1__segL__cds1",
+          "product": "RNA-dependent RNA polymerase",
+          "ref_start": 1,
+          "ref_end": 2148,
+          "ref_locus_length": 2148,
+          "identity": 99.5,
+          "coverage": 100.0,
+          "has_rdrp": true,
+          "meandepth": null
+        }
+      ]
+    },
+    {
+      "segment_slot": "S",
+      "assembled_nt": 2204,
+      "members": [
+        {
+          "contig_id": "TRINITY_DN1047_c0_g1_i1",
+          "contig_length": 1754,
+          "role": "primary",
+          "reference_accession": "NC_078096.1",
+          "reference_protein": "NC_078096.1__segS__cds1",
+          "product": "nucleocapsid protein",
+          "ref_start": 1,
+          "ref_end": 274,
+          "ref_locus_length": 274,
+          "identity": 100.0,
+          "coverage": 100.0,
+          "has_rdrp": false,
+          "meandepth": null
+        },
+        {
+          "contig_id": "TRINITY_DN1047_c0_g1_i2",
+          "contig_length": 450,
+          "role": "tiling",
+          "reference_accession": "NC_078096.1",
+          "reference_protein": "NC_078096.1__segS__cds2",
+          "product": "nonstructural protein",
+          "ref_start": 59,
+          "ref_end": 121,
+          "ref_locus_length": 124,
+          "identity": 81.3,
+          "coverage": 51.61,
+          "has_rdrp": false,
+          "meandepth": null
+        }
+      ]
+    }
+  ],
+  "mock": true,
+  "dataMode": "mock",
+  "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。",
+  "run_id": "v350_noreads_02"
+}

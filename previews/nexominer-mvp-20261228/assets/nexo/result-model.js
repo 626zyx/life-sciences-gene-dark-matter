@@ -4,7 +4,7 @@
  const F=root.NexoFields,D=F.readOnly(root.NEXO_DATA);
  const views=F.readOnly(root.NexoResultViews);
  const ends=['genomes','contigs','rdrps'];
- const names={preparation:'输入预处理',discovery:'候选序列',assembly:'组装序列',annotation:'蛋白注释',labeling:'完整度评估记录',rdrpLabels:'RdRp 分类与新颖性',genomes:'基因组',contigs:'序列与蛋白注释',rdrps:'RdRp 位点'};
+ const names={preparation:'输入预处理',discovery:'候选序列',assembly:'组装序列',segmentDemo:'节段配对示例',annotation:'蛋白注释',labeling:'完整度评估记录',rdrpLabels:'RdRp 分类与新颖性',genomes:'基因组',contigs:'序列与蛋白注释',rdrps:'RdRp 位点'};
  const labels={preparation:'输入预处理',discovery:'候选发现',assembly:'组装与节段配对',annotation:'蛋白功能注释',labeling:'分类、新颖性与完整度评估',export:'最终结果'};
  const loading={preparation:'正在整理质控、组装与注释准备结果',discovery:'正在整理候选序列清单',assembly:'正在核对组装序列及其来源',annotation:'正在汇总蛋白记录和注释结果',labeling:'正在核对完整度记录',export:'正在核对交付清单和结果文件'};
  const catalog={
@@ -53,15 +53,22 @@
    const [entry,source,material,outcome,prompt,session]=definition;
    const {runId,sample}=v;
    const singleKey=v.scope==='all'?null:v.scope;
-   const reports=v.reports;
+   const display=root.NexoMockCaseUI?.overlay(v,key)||{reports:v.reports,hasMock:false};
+   const reports=display.reports;
    const rows=Object.fromEntries(Object.entries(reports).map(([id,t])=>[id,t.rows.map((raw,i)=>({id:raw[t.pk],raw,uiOrder:i+1}))]));
-   const availableFinal=['complete','partial'].includes(v.finalState)?ends.filter(k=>reports[k]):[];
+   const availableFinal=['complete','partial'].includes(v.finalState)||display.demoFinalState==='mock'?ends.filter(k=>reports[k]):[];
    const definitionInfo=root.NexoExtraCaseUI?.definitions[key];
    const stageSummaries=root.NexoExtraCaseUI?.summaries(key)||{};
    const model={key,runId,sample,reports,rows,singleKey,availableFinal,entry,source,material,outcome,prompt,session,
      title:entry+' · '+source,previousTitles:['完整主链 · 实跑回放','病毒暗物质挖掘 · 结果回放'],resultView:v,
+     hasMock:display.hasMock,demoFinalState:display.demoFinalState,demoFinalReason:display.demoFinalReason,
      stageSummaries,sourceLabel:definitionInfo?.sourceLabel||'真实运行 · 完整结果',
      range:definitionInfo?.range||'五阶段结果与最终三份交付',provenanceNote:definitionInfo?.note||''};
+   if(display.hasMock){
+     model.sourceLabel+=(model.sourceLabel?' · ':'')+'含演示数据';
+     if(display.demoFinalState==='mock')model.provenanceNote='来源：'+sample+' 原始双端 reads 运行。预处理与中间结果使用本次已保存数据；最终三份交付为目标 v2 接口演示，当前镜像最终导出待修复/复验。';
+     model.provenanceNote+=' 缺失明细以明确标记的演示数据补充，仅展示交互，不代表本次真实运行结果。';
+   }
    const inputKeys=singleKey?Object.keys(reports):[];
    model.inputs=singleKey?inputKeys.map(k=>({label:names[k]+'表',name:reports[k].filename.split('/').pop(),archived:true})):v.data.inputs||[];
    const ids=[...(stageSummaries.preparation?['preparation']:[]),'discovery','assembly','annotation','labeling','export'];
@@ -71,13 +78,17 @@
      const hasSummary=!!stageSummaries[id];
      const hasAction=hasTable||hasSummary||id==='export'&&!!availableFinal.length;
      const missing=!hasAction&&!plots.length&&id!=='preparation'&&id!=='export';
-     const note=describe(v,id,plots,availableFinal);
-     return {id,name:labels[id],order:index+1,running:loading[id],note,summary:note,hasTable,hasSummary,hasAction,missing,pending:id==='export'&&v.finalState==='pending'};
+     const mockMode=root.NexoMockCaseUI?.stageMode(model,id)||'';
+     let note=describe({...v,reports},id,plots,availableFinal);
+     if(mockMode==='mock')note=id==='export'&&v.finalState==='pending'?display.demoFinalNotice+'。下方三份交付用于展示目标 v2 接口，不代表当前镜像已能真实导出。':'演示数据：'+note;
+     else if(mockMode==='mixed')note+=id==='assembly'&&reports.segmentDemo?' 另附独立的节段配对示例及图片，均为演示数据。':' 图片或详情含单独标记的演示数据。';
+     return {id,name:labels[id],order:index+1,running:loading[id],note,summary:note,hasTable,hasSummary,hasAction,missing,mockMode,pending:id==='export'&&v.finalState==='pending'};
    });
    model.timings=model.stages.map(st=>st.missing?0:singleKey?3050:4000);
    model.intro=singleKey?'以下是本次的'+names[singleKey]+(singleKey==='audit'?'记录。':'表。'):
      availableFinal.length===3?'样本 '+sample+(v.runComplete?' 已完成分析，以下是本次交付的三份结果。':' 已提供三份交付文件。'):
      availableFinal.length?'样本 '+sample+' 已核对以下交付文件。':v.finalState==='pending'?'可从上方步骤查看图片或导出已有阶段记录。':'当前可查看已保存的阶段结果。';
+   if(display.demoFinalState==='mock')model.intro=display.demoFinalNotice+'。以下三张卡片为目标 v2 接口的演示数据，可查看、筛选和下载；不代表当前镜像已能真实导出。';
    return model;
  }
  const models=Object.fromEntries(Object.entries(catalog).map(([key,cfg])=>[key,create(views[key],cfg,key)]));
@@ -88,9 +99,11 @@
    return models[key];
  };
  const forSession=id=>home.find(m=>m.session===id);
- const keyOf=v=>v.stage==='labeling'&&v.table==='rdrpLabels'?'rdrpLabels':v.stage||v.table;
+ const groupedTables={labeling:['labeling','rdrpLabels'],assembly:['assembly','segmentDemo']};
+ const stageTables=v=>(groupedTables[v.stage]||[]).filter(key=>resolve(v).reports[key]);
+ const keyOf=v=>stageTables(v).includes(v.table)?v.table:v.stage||v.table;
  const tableRows=v=>resolve(v).rows?.[keyOf(v)]||[];
- const stageIndex=(key,model=models.real)=>model.stages.findIndex(st=>st.id===(ends.includes(key)?'export':key==='rdrpLabels'?'labeling':key));
+ const stageIndex=(key,model=models.real)=>model.stages.findIndex(st=>st.id===(ends.includes(key)?'export':key==='rdrpLabels'?'labeling':key==='segmentDemo'?'assembly':key));
  function sheetColumns(v){
    const report=resolve(v).reports[keyOf(v)];
    if(!report)return [];
@@ -114,5 +127,5 @@
    });
  }
  const archiveNames=Object.fromEntries(home.map(m=>[m.key,m.sample+'_'+m.entry+'_演示版.zip']));
- root.NexoScenarios={models,conversations:models,home,resolve,forSession,stageIndex,names,columns:sets,sheetColumns,ends,keyOf,tableRows,rowLinks,archiveNames,discoveryTable,create};
+ root.NexoScenarios={models,conversations:models,home,resolve,forSession,stageIndex,names,columns:sets,sheetColumns,ends,keyOf,stageTables,tableRows,rowLinks,archiveNames,discoveryTable,create};
 })(window);

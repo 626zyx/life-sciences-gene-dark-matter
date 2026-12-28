@@ -1,0 +1,145 @@
+{
+  "schema": "nexominer.verified_plots.v1",
+  "status": "complete",
+  "requested_stage": "export",
+  "sample_id": "SRR6051182_1",
+  "source_task_output": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output",
+  "draw_method": "科研老师 Matplotlib 脚本适配版",
+  "dependencies": {
+    "python": "3.12.16",
+    "matplotlib": "3.10.8",
+    "font": "Microsoft YaHei",
+    "svg_fonttype": "path"
+  },
+  "original_scripts": [
+    {
+      "filename": "01_plot_library_composition.py",
+      "sha256": "e61d3decf24a4c6b16097d1c4e18f993b3a9e4ad2658b49f9d0d4e4ceb7214cd"
+    },
+    {
+      "filename": "03_plot_segmented_assembly.py",
+      "sha256": "90a30435602c2b50c335533fb681c121543052798a58e40ad3b976371cef89c1"
+    },
+    {
+      "filename": "04_plot_protein_annotations.py",
+      "sha256": "dca6582a29997b1f7d8888c3d53a5805914950682ac22ee21fa41c7afc7a2ee6"
+    }
+  ],
+  "sources": {
+    "export:final_genomes": {
+      "filename": "genomes.jsonl",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output\\04_species_exports\\final_export\\genomes.jsonl",
+      "relative_path": "04_species_exports/final_export/genomes.jsonl",
+      "sha256": "76e7860f0856e999ac9be886987196c4b5a9a7e517a2c67aa28e89f94971e006",
+      "bytes": 34846
+    },
+    "export:final_contigs": {
+      "filename": "contigs.jsonl",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output\\04_species_exports\\final_export\\contigs.jsonl",
+      "relative_path": "04_species_exports/final_export/contigs.jsonl",
+      "sha256": "fab740bf7c397c89ebc234b10eecf3d6bbda6300976852dfd898a776608270d1",
+      "bytes": 53037
+    }
+  },
+  "plots": [
+    {
+      "stage": "export",
+      "id": "MOCK_SRR6051182_G_001",
+      "title": "ORF 与蛋白结构域",
+      "selector_label": "MOCK_SRR6051182_G_001",
+      "paths": {
+        "svg": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_001_protein_architecture.svg",
+        "png": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_001_protein_architecture.png",
+        "data": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_001_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "export:final_genomes",
+        "export:final_contigs"
+      ],
+      "source_filenames": [
+        "04_species_exports/final_export/genomes.jsonl",
+        "04_species_exports/final_export/contigs.jsonl"
+      ],
+      "statistics": {
+        "contigs": 1,
+        "cds": 1,
+        "domain_hits": 3,
+        "biological_nt_length": 12449
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：目标 v2 接口演示；当前镜像最终导出存在问题，待修复/复验。序列使用 N/X 占位，不代表真实分析结果。",
+      "purpose": "target_v2_interface"
+    },
+    {
+      "stage": "export",
+      "id": "MOCK_SRR6051182_G_003",
+      "title": "ORF 与蛋白结构域",
+      "selector_label": "MOCK_SRR6051182_G_003",
+      "paths": {
+        "svg": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_003_protein_architecture.svg",
+        "png": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_003_protein_architecture.png",
+        "data": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_003_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "export:final_genomes",
+        "export:final_contigs"
+      ],
+      "source_filenames": [
+        "04_species_exports/final_export/genomes.jsonl",
+        "04_species_exports/final_export/contigs.jsonl"
+      ],
+      "statistics": {
+        "contigs": 1,
+        "cds": 1,
+        "domain_hits": 8,
+        "biological_nt_length": 7599
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：目标 v2 接口演示；当前镜像最终导出存在问题，待修复/复验。序列使用 N/X 占位，不代表真实分析结果。",
+      "purpose": "target_v2_interface"
+    },
+    {
+      "stage": "export",
+      "id": "MOCK_SRR6051182_G_002",
+      "title": "ORF 与蛋白结构域",
+      "selector_label": "MOCK_SRR6051182_G_002",
+      "paths": {
+        "svg": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_002_protein_architecture.svg",
+        "png": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_002_protein_architecture.png",
+        "data": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_002_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "export:final_genomes",
+        "export:final_contigs"
+      ],
+      "source_filenames": [
+        "04_species_exports/final_export/genomes.jsonl",
+        "04_species_exports/final_export/contigs.jsonl"
+      ],
+      "statistics": {
+        "contigs": 1,
+        "cds": 1,
+        "domain_hits": 2,
+        "biological_nt_length": 1515
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：目标 v2 接口演示；当前镜像最终导出存在问题，待修复/复验。序列使用 N/X 占位，不代表真实分析结果。",
+      "purpose": "target_v2_interface"
+    }
+  ],
+  "validation": {
+    "final_genomes": 3,
+    "final_contigs": 3,
+    "final_cds": 3,
+    "final_domain_hits": 13,
+    "final_coordinates_checked": true,
+    "segment_labels_available": false,
+    "source_files_modified": false
+  },
+  "mock": true,
+  "dataMode": "mock",
+  "export_metadata_refreshed_without_redraw": true
+}

@@ -1,0 +1,874 @@
+{
+  "schema": "nexominer.verified_plots.v1",
+  "status": "complete",
+  "requested_stage": "annotation",
+  "sample_id": "V350286944_L04_14",
+  "source_task_output": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\noreads\\output",
+  "draw_method": "科研老师 Matplotlib 脚本适配版",
+  "dependencies": {
+    "python": "3.12.16",
+    "matplotlib": "3.10.8",
+    "font": "Microsoft YaHei",
+    "svg_fonttype": "path"
+  },
+  "original_scripts": [
+    {
+      "filename": "01_plot_library_composition.py",
+      "sha256": "e61d3decf24a4c6b16097d1c4e18f993b3a9e4ad2658b49f9d0d4e4ceb7214cd"
+    },
+    {
+      "filename": "03_plot_segmented_assembly.py",
+      "sha256": "90a30435602c2b50c335533fb681c121543052798a58e40ad3b976371cef89c1"
+    },
+    {
+      "filename": "04_plot_protein_annotations.py",
+      "sha256": "dca6582a29997b1f7d8888c3d53a5805914950682ac22ee21fa41c7afc7a2ee6"
+    }
+  ],
+  "sources": {
+    "annotation:protein_fasta": {
+      "filename": "all_original_proteins.fasta",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\noreads\\output\\03_annotation\\batch_annotation\\all_original_proteins.fasta",
+      "relative_path": "03_annotation/batch_annotation/all_original_proteins.fasta",
+      "sha256": "40198f5f7500da5cbb30bd46434e97390b7bd4152fd2e1607300346cda1172ff",
+      "bytes": 16062
+    },
+    "annotation:protein_hits": {
+      "filename": "annotation_hits.tsv",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\noreads\\output\\03_annotation\\batch_annotation\\sixdb\\mock_template\\results\\annotation_hits.tsv",
+      "relative_path": "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+      "sha256": "5a39029d62f2f2a9daade61837ffd1875031fbd0eaba4b38e41aedbd1ddc4eea",
+      "bytes": 25705
+    },
+    "annotation:protein_status": {
+      "filename": "protein_annotation_status.tsv",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\noreads\\output\\03_annotation\\batch_annotation\\sixdb\\mock_template\\results\\protein_annotation_status.tsv",
+      "relative_path": "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv",
+      "sha256": "905efc0b8d3367910857df032b26b9e90b695f781b6f2e5d08072e8fa72030ba",
+      "bytes": 1750
+    }
+  },
+  "plots": [
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1047_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1047_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1047_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1047_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1047_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 87,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1047_c0_g1_i1|ORF2",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1047_c0_g1_i1|ORF2",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1047_c0_g1_i1_ORF2_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1047_c0_g1_i1_ORF2_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1047_c0_g1_i1_ORF2_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 274,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1047_c0_g1_i2|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1047_c0_g1_i2|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1047_c0_g1_i2_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1047_c0_g1_i2_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1047_c0_g1_i2_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 149,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN104_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN104_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN104_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN104_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN104_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 482,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1145_c0_g1_i4|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1145_c0_g1_i4|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1145_c0_g1_i4_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1145_c0_g1_i4_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1145_c0_g1_i4_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 80,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1145_c0_g1_i4|ORF2",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1145_c0_g1_i4|ORF2",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1145_c0_g1_i4_ORF2_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1145_c0_g1_i4_ORF2_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1145_c0_g1_i4_ORF2_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 73,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1145_c0_g1_i4|ORF3",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1145_c0_g1_i4|ORF3",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1145_c0_g1_i4_ORF3_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1145_c0_g1_i4_ORF3_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1145_c0_g1_i4_ORF3_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 36,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN893_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN893_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN893_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN893_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN893_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 2158,
+        "domain_hits": 6,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1156_c1_g2_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1156_c1_g2_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1156_c1_g2_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1156_c1_g2_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1156_c1_g2_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 1618,
+        "domain_hits": 8,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1459_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1459_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1459_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1459_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1459_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 226,
+        "domain_hits": 4,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN2024_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN2024_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN2024_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN2024_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN2024_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 67,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN210_c0_g2_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN210_c0_g2_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN210_c0_g2_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN210_c0_g2_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN210_c0_g2_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 83,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN2143_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN2143_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN2143_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN2143_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN2143_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 143,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN60_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN60_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN60_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN60_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN60_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 91,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN861_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN861_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN861_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN861_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN861_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 254,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN927_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN927_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN927_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN927_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN927_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 387,
+        "domain_hits": 7,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN954_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN954_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN954_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN954_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN954_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 3991,
+        "domain_hits": 6,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN2128_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN2128_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN2128_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN2128_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN2128_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 80,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1355_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1355_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1355_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1355_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1355_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 172,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN927_c0_g1_i2|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN927_c0_g1_i2|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN927_c0_g1_i2_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN927_c0_g1_i2_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN927_c0_g1_i2_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 76,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1752_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1752_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1752_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1752_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1752_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 107,
+        "domain_hits": 3,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN210_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN210_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN210_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN210_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN210_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 86,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1817_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1817_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1817_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1817_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1817_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 58,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1815_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1815_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1815_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1815_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1815_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 85,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1975_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1975_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1975_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1975_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1975_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 108,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1948_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1948_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1948_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1948_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1948_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 71,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1446_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1446_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1446_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1446_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1446_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 79,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    },
+    {
+      "stage": "annotation",
+      "id": "V350286944_L04_14__TRINITY_DN1673_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "V350286944_L04_14__TRINITY_DN1673_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1673_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1673_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/V350286944_L04_14_V350286944_L04_14__TRINITY_DN1673_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_template/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 98,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    }
+  ],
+  "validation": {
+    "proteins": 28,
+    "proteins_with_hits": 20,
+    "protein_domain_hits": 52,
+    "protein_coordinates_checked": true,
+    "source_files_modified": false
+  },
+  "mock": true,
+  "dataMode": "mock"
+}

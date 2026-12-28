@@ -61,20 +61,25 @@
   }
   const lastImage=new Map();
   function chartGroups(model,stage){
-    const manifest=[window.NexoMainCaseFigures,...(window.NexoExtraCaseFigures||[])].find(item=>
+    if(model?.key==='raw'&&stage==='preparation')return [];
+    const manifests=[window.NexoMainCaseFigures,...(window.NexoExtraCaseFigures||[]),...(window.NexoMockCaseFigures||[])].filter(item=>
       item&&model&&item.sample===model.sample&&item.runId===model.runId&&
       (item===window.NexoMainCaseFigures?model.key==='real':!item.exampleKey||item.exampleKey===model.key));
-    if(manifest&&model&&manifest.sample===model.sample&&manifest.runId===model.runId){
+    if(manifests.length){
       // An empty or absent stage deliberately hides the previous main-case figures.
-      const groups=manifest.stages?.[stage];
-      const tableKey=stage==='annotation'?'annotation':stage==='export'?'genomes':null;
-      const order=new Map((model.rows?.[tableKey]||[]).map((row,index)=>[row.id,index]));
-      return Array.isArray(groups)?groups.filter(group=>group&&typeof group==='object').map(group=>({
+      const stageTableKey=stage==='annotation'?'annotation':stage==='export'?'genomes':null;
+      return manifests.flatMap(manifest=>{
+        const groups=manifest.stages?.[stage];
+        return Array.isArray(groups)?groups.filter(group=>group&&typeof group==='object'&&
+          !(model.key==='noreads'&&/coverage|depth|reads/i.test(group.figure||''))).map(group=>{
+        const tableKey=group.tableKey&&model.rows?.[group.tableKey]?group.tableKey:stageTableKey;
+        const order=new Map((model.rows?.[tableKey]||[]).map((row,index)=>[row.id,index]));
+        return {
         ...group,
         ...(tableKey&&Array.isArray(group.items)?{items:group.items.map(item=>({...item,label:item.id}))
           .sort((a,b)=>(order.get(a.id)??Number.MAX_SAFE_INTEGER)-(order.get(b.id)??Number.MAX_SAFE_INTEGER))}:{}),
-        sample:manifest.sample,runId:manifest.runId,_static:true,_baseUrl:manifest.baseUrl||'.',_assetVersion:manifest.assetVersion
-      })):[];
+        sample:manifest.sample,runId:manifest.runId,mock:!!(group.mock||manifest.mock),_static:true,_baseUrl:manifest.baseUrl||'.',_assetVersion:manifest.assetVersion
+      };}):[];});
     }
     if(model?.key!=='real')return [];
     return window.NexoReportFigures?.extras(model,stage)||[];
@@ -88,10 +93,11 @@
     const saved=lastImage.get(key)||{tab:0,rows:{}};
     let current=Math.min(saved.tab,groups.length-1),request=0;
     const tabs=groups.length>1?'<div class="nxd-image-tabs" role="tablist" aria-label="图片类型">'+
-      groups.map((g,i)=>'<button type="button" role="tab" data-figure="'+(g.figure||'overview')+'" id="nx-fig-'+i+'" aria-controls="nx-img-panel">'+g.label+(g.items?'<small>'+g.items.length+'</small>':'')+'</button>').join('')+'</div>':'';
+      groups.map((g,i)=>'<button type="button" role="tab" data-figure="'+(g.figure||'overview')+'" id="nx-fig-'+i+'" aria-controls="nx-img-panel">'+(g.mock?g.label.replace(/\s*[·｜|]\s*演示数据\s*$/,''):g.label)+(g.items?'<small>'+g.items.length+'</small>':'')+(g.mock?'<span class="nxd-mock-badge">演示数据</span>':'')+'</button>').join('')+'</div>':'';
     view.innerHTML='<header class="nxd-head"><b></b>'+
       '<a hidden><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>下载图片</a></header>'+tabs+
       '<div id="nx-img-panel"'+(groups.length>1?' role="tabpanel"':'')+'><p class="nxd-scope"></p>'+
+      '<p class="nxd-mock-notice" hidden></p>'+
       '<div class="nxd-image-pick" hidden><select></select><div>'+
       '<button type="button" aria-label="上一张" title="上一张">‹</button><output></output>'+
       '<button type="button" aria-label="下一张" title="下一张">›</button></div></div>'+
@@ -116,6 +122,7 @@
       });
       panel.dataset.chart=info.figure||'overview';
       panel.dataset.static=String(!!info._static);
+      panel.dataset.source=info.mock?'mock':'saved';
       if(!resize){
         drawer.body.scrollTop=0;
         a.hidden=true;a.removeAttribute('href');img.hidden=true;note.hidden=false;
@@ -131,6 +138,9 @@
           one('output').value=(index+1)+' / '+items.length;
         }
         one('.nxd-scope').textContent=group.scope;
+        const provenance=one('.nxd-mock-notice');
+        provenance.hidden=!info.mock;
+        provenance.textContent=info.mock?'演示数据：'+(item?.sourceNote||group.sourceNote||'本次测试包未保存相关数据，以下图片用于演示，不是本次运行的科研结论。').replace(/^演示数据[：:]\s*/,''):'';
         drawer.body.closest('aside')?.setAttribute('aria-label','图片预览，'+info.title);
       }
       const compact=view.clientWidth<840;
@@ -144,7 +154,7 @@
         if(!info._static)await img.decode();
         if(!active())return;
         note.hidden=true;img.hidden=false;img.dataset.figure=info.figure||'overview';
-        const basename=[info.sample,info.runId===info.sample?'':info.runId,info.title,item?.id].filter(Boolean).join('_').replace(/[\\/:*?"<>|]/g,'-');
+        const basename=[info.mock?'演示数据':'',info.sample,info.runId===info.sample?'':info.runId,info.title,item?.id].filter(Boolean).join('_').replace(/[\\/:*?"<>|]/g,'-');
         a.download=basename+'.png';
         const link=info._static?await loadImage(assetURL(info,'download')):(compact?await render(info,false):url);
         const extension=info._static?(/\.(png|svg|jpe?g|webp)$/i.exec(new URL(link).pathname)?.[1].toLowerCase()||'png'):'png';

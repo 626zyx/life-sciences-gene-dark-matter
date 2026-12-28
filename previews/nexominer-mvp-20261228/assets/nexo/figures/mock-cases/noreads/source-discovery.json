@@ -1,0 +1,82 @@
+{
+  "schema": "nexominer.verified_plots.v1",
+  "status": "complete",
+  "requested_stage": "discovery",
+  "sample_id": "V350286944_L04_14",
+  "source_task_output": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\noreads\\output",
+  "draw_method": "科研老师 Matplotlib 脚本适配版",
+  "dependencies": {
+    "python": "3.12.16",
+    "matplotlib": "3.10.8",
+    "font": "Microsoft YaHei",
+    "svg_fonttype": "path"
+  },
+  "original_scripts": [
+    {
+      "filename": "01_plot_library_composition.py",
+      "sha256": "e61d3decf24a4c6b16097d1c4e18f993b3a9e4ad2658b49f9d0d4e4ceb7214cd"
+    },
+    {
+      "filename": "03_plot_segmented_assembly.py",
+      "sha256": "90a30435602c2b50c335533fb681c121543052798a58e40ad3b976371cef89c1"
+    },
+    {
+      "filename": "04_plot_protein_annotations.py",
+      "sha256": "dca6582a29997b1f7d8888c3d53a5805914950682ac22ee21fa41c7afc7a2ee6"
+    }
+  ],
+  "sources": {
+    "discovery:assembly": {
+      "filename": "full_assembly.fasta",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\noreads\\inputs\\full_assembly.fasta",
+      "relative_path": "full_assembly.fasta",
+      "sha256": "03b772606f30ba8e0e2d577b0080c1a76b08008512d3e4a672b52607da234371",
+      "bytes": 2196462
+    },
+    "discovery:diamond": {
+      "filename": "annotated_diamond.tsv",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\noreads\\inputs\\annotated_diamond.tsv",
+      "relative_path": "annotated_diamond.tsv",
+      "sha256": "debf8666049a29523740a7c0aff9c569c0cfb80ce927350863b334d4f9e5a353",
+      "bytes": 3819831
+    }
+  },
+  "plots": [
+    {
+      "stage": "discovery",
+      "id": "library_composition",
+      "title": "文库组成",
+      "selector_label": "全量组装 contig",
+      "paths": {
+        "svg": "stage1_library/V350286944_L04_14_library_composition.svg",
+        "png": "stage1_library/V350286944_L04_14_library_composition.png",
+        "data": "stage1_library/V350286944_L04_14_library_composition.data.json"
+      },
+      "source_keys": [
+        "discovery:assembly",
+        "discovery:diamond"
+      ],
+      "source_filenames": [
+        "full_assembly.fasta",
+        "annotated_diamond.tsv"
+      ],
+      "statistics": {
+        "total_contigs": 3845,
+        "diamond_annotated_contigs": 2122,
+        "unannotated_contigs": 1723,
+        "rna_virus_contigs": 24
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。"
+    }
+  ],
+  "validation": {
+    "diamond_rows": 9849,
+    "diamond_blank_classification_rows": 0,
+    "library_contigs": 3845,
+    "source_files_modified": false
+  },
+  "mock": true,
+  "dataMode": "mock"
+}

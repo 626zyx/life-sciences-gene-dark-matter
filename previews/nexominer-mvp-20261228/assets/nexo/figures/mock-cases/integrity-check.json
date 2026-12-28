@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "mock_plots": 100,
+  "real_assets_unchanged": 146,
+  "svg_png_and_json_present": true,
+  "raw_mock_domain_category_separate": true,
+  "no_reads_depth_omitted": true
+}

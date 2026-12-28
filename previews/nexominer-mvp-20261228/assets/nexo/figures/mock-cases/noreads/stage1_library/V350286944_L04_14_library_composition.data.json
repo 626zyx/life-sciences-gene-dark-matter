@@ -1,0 +1,90 @@
+{
+  "total_contigs": 3845,
+  "diamond_annotated_contigs": 2122,
+  "unannotated_contigs": 1723,
+  "rna_virus_contigs": 24,
+  "categories": [
+    {
+      "category": "RNA_Virus",
+      "count": 24,
+      "percentage": 0.624,
+      "total_nt": 33312,
+      "color": "#b77464"
+    },
+    {
+      "category": "DNA_Virus",
+      "count": 1,
+      "percentage": 0.026,
+      "total_nt": 216,
+      "color": "#E9A03B"
+    },
+    {
+      "category": "Phage",
+      "count": 5,
+      "percentage": 0.13,
+      "total_nt": 1241,
+      "color": "#F2CC8F"
+    },
+    {
+      "category": "Host",
+      "count": 1100,
+      "percentage": 28.609,
+      "total_nt": 419012,
+      "color": "#5a7892"
+    },
+    {
+      "category": "Bacteria",
+      "count": 855,
+      "percentage": 22.237,
+      "total_nt": 276447,
+      "color": "#739690"
+    },
+    {
+      "category": "Fungi",
+      "count": 41,
+      "percentage": 1.066,
+      "total_nt": 13468,
+      "color": "#6B8E6E"
+    },
+    {
+      "category": "Plant",
+      "count": 81,
+      "percentage": 2.107,
+      "total_nt": 30582,
+      "color": "#84A98C"
+    },
+    {
+      "category": "Archaea",
+      "count": 3,
+      "percentage": 0.078,
+      "total_nt": 4981,
+      "color": "#9B7EBD"
+    },
+    {
+      "category": "Other",
+      "count": 8,
+      "percentage": 0.208,
+      "total_nt": 4523,
+      "color": "#8D99AE"
+    },
+    {
+      "category": "Unknown",
+      "count": 4,
+      "percentage": 0.104,
+      "total_nt": 1717,
+      "color": "#B8C2CC"
+    },
+    {
+      "category": "Unannotated (no nr hit)",
+      "count": 1723,
+      "percentage": 44.811,
+      "total_nt": 572165,
+      "color": "#dce3e9"
+    }
+  ],
+  "mock": true,
+  "dataMode": "mock",
+  "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。",
+  "sample_id": "V350286944_L04_14",
+  "run_id": "v350_noreads_02"
+}

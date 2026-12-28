@@ -1,0 +1,84 @@
+{
+  "genome_id": "MOCK_SRR6051182_SEGMENT_G001",
+  "sample_id": "SRR6051182_1",
+  "virus_name": "独立多节段配对示例",
+  "family": "未指定（演示）",
+  "status": "MOCK",
+  "expected_segments": 3,
+  "observed_segments": 3,
+  "total_length_nt": 11100,
+  "group_verdict": "演示配对",
+  "join_confidence": "未评估",
+  "nucleic_acid_type": "",
+  "baltimore_group": "",
+  "slots": [
+    {
+      "segment_slot": "L",
+      "assembled_nt": 6000,
+      "members": [
+        {
+          "contig_id": "MOCK_SRR6051182_CONTIG_L_001",
+          "contig_length": 6000,
+          "role": "primary",
+          "reference_accession": "MOCK_REF_L_001",
+          "reference_protein": "MOCK_PROTEIN_L_001",
+          "product": "演示参考蛋白 L",
+          "ref_start": 51,
+          "ref_end": 2050,
+          "ref_locus_length": 2100,
+          "identity": null,
+          "coverage": 95.24,
+          "has_rdrp": false,
+          "meandepth": null
+        }
+      ]
+    },
+    {
+      "segment_slot": "M",
+      "assembled_nt": 3300,
+      "members": [
+        {
+          "contig_id": "MOCK_SRR6051182_CONTIG_M_001",
+          "contig_length": 3300,
+          "role": "primary",
+          "reference_accession": "MOCK_REF_M_001",
+          "reference_protein": "MOCK_PROTEIN_M_001",
+          "product": "演示参考蛋白 M",
+          "ref_start": 51,
+          "ref_end": 1150,
+          "ref_locus_length": 1200,
+          "identity": null,
+          "coverage": 91.67,
+          "has_rdrp": false,
+          "meandepth": null
+        }
+      ]
+    },
+    {
+      "segment_slot": "S",
+      "assembled_nt": 1800,
+      "members": [
+        {
+          "contig_id": "MOCK_SRR6051182_CONTIG_S_001",
+          "contig_length": 1800,
+          "role": "primary",
+          "reference_accession": "MOCK_REF_S_001",
+          "reference_protein": "MOCK_PROTEIN_S_001",
+          "product": "演示参考蛋白 S",
+          "ref_start": 51,
+          "ref_end": 650,
+          "ref_locus_length": 700,
+          "identity": null,
+          "coverage": 85.71,
+          "has_rdrp": false,
+          "meandepth": null
+        }
+      ]
+    }
+  ],
+  "mock": true,
+  "dataMode": "mock",
+  "sourceNote": "演示数据：独立构造的多节段配对格式示例，不代表本次真实配对结果；不与真实组装记录或最终基因组关联。",
+  "purpose": "format_demo",
+  "run_id": "downstream_run_01"
+}

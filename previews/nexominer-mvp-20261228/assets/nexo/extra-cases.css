@@ -1,9 +1,6 @@
-#view .rw-home .start-prompts>div.nxd-case-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:9px;width:100%}
-#view .rw-home .nxd-case-row>button{display:block;position:relative;white-space:normal;text-align:left;padding:11px 13px;min-width:0;border:1px solid #e0e6ed;background:#f7f9fc}
-#view .rw-home .nxd-case-title{display:block;padding-right:16px;font-size:13px}
-#view .rw-home .nxd-case-source{display:inline-block;margin-top:5px;background:transparent;padding:0;font-size:10px;line-height:1.5}
-#view .rw-home .nxd-case-range{display:block;font-size:11px;line-height:1.65;margin-top:4px;color:#66758a}
-#view .rw-home .nxd-case-arrow{position:absolute;right:12px;top:11px}
+#view .rw-home .start-prompts>div.nxd-case-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;width:auto}
+#view .rw-home .nxd-case-row>button{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;white-space:nowrap;text-align:center;width:auto;min-width:0;min-height:36px;padding:7px 12px;border:1px solid #e0e6ed;border-radius:8px;background:#f7f9fc;line-height:20px}
+#view .rw-home .nxd-case-title{display:inline;padding:0;font-size:13px;line-height:20px}
 .nxd-case-provenance{margin:2px 0 12px;color:#68758a;font-size:12px;line-height:1.7}
 .nxd-pending-delivery{padding:15px 17px;border:1px solid #dfe6ef;border-radius:9px;background:#f7f9fc}
 .nxd-pending-delivery strong{display:block;color:#32475e;font-size:13px;margin-bottom:5px}
@@ -13,4 +10,16 @@
 #nexo-result-drawer .nxd-summary-files{margin:18px 0 0;padding-top:16px;border-top:1px solid #e5eaf0}
 #nexo-result-drawer .nxd-summary-files div{margin-bottom:10px;font-size:12px;color:#617087}
 #nexo-result-drawer .nxd-summary-files code{display:block;font-size:11px;overflow-wrap:anywhere;color:#344a63;margin-top:3px}
-@media(max-width:760px){#view .rw-home .start-prompts>div.nxd-case-row{grid-template-columns:1fr}}
+
+/* Provenance stays visible wherever a supplemental fixture can be mistaken for a result. */
+.nxd-mock-badge{display:inline-block;vertical-align:middle;flex:none;margin-left:6px;padding:1px 5px;border:1px solid #e5cda2;border-radius:4px;background:#fff8e9;color:#84612a;font:400 10px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;white-space:nowrap}
+#view .nxd-step-content b .nxd-mock-badge{font-size:10px;letter-spacing:0}
+#view .nxd-steps>li.demonstration .nxd-step-dot{background:#fff8e9;border-color:#e5cda2;color:#84612a}
+#view .nxd-file-card .nxd-mock-badge{margin-left:0;margin-right:3px}
+#nexo-result-drawer .nxd-mock-notice{margin:10px 14px 12px;padding:9px 11px;border:1px solid #ead9b9;border-radius:6px;background:#fffaf1;color:#7a612f;font-size:12px;line-height:1.7}
+#nexo-result-drawer .nxd-picture .nxd-mock-notice{margin:5px 0 9px;padding:8px 10px;font-size:12px}
+#nexo-result-drawer .nxd-mock-detail{border-left:2px solid #e3cc9e;padding-left:12px}
+#nexo-result-drawer .nxd-mock-downloads{flex-wrap:wrap}
+#nexo-result-drawer .nxd-mock-downloads .nxd-download-group{flex-wrap:wrap;max-width:100%;gap:6px}
+#nexo-result-drawer .nxd-mock-downloads .nxd-footer-meta{flex-basis:100%}
+#nexo-result-drawer .nxd-image-tabs{flex-wrap:wrap}

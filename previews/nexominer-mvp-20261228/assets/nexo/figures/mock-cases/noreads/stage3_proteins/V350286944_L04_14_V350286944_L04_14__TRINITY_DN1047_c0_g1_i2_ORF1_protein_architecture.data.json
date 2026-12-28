@@ -1,0 +1,12 @@
+{
+  "protein_id": "V350286944_L04_14__TRINITY_DN1047_c0_g1_i2|ORF1",
+  "aa_length": 149,
+  "coordinate_system": "protein_1_based_closed",
+  "domain_hits": [],
+  "all_hits_shown": true,
+  "mock": true,
+  "dataMode": "mock",
+  "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。",
+  "sample_id": "V350286944_L04_14",
+  "run_id": "v350_noreads_02"
+}

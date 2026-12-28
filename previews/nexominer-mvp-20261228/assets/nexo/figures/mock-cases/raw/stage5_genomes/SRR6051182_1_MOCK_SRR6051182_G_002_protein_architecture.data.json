@@ -1,0 +1,93 @@
+{
+  "genome_id": "MOCK_SRR6051182_G_002",
+  "species": "MOCK_SRR6051182_G_002",
+  "family": "Unassigned",
+  "completeness": "NEAR_COMPLETE",
+  "nucleic_acid": "unknown",
+  "tracks": [
+    {
+      "contig_id": "TRINITY_DN1509_c0_g1_i1",
+      "segment_slot": "contig",
+      "nt_length": 1515,
+      "cds": [
+        {
+          "cds_id": "MOCK_SRR6051182_CDS_002",
+          "start": 3,
+          "end": 1514,
+          "strand": "-",
+          "aa_len": 504,
+          "is_rdrp": true
+        }
+      ],
+      "domains": [
+        {
+          "db": "MockInterPro",
+          "acc": "MOCK_DOMAIN_02",
+          "desc": "演示结构域 2（位置与描述模拟）",
+          "aa_start": 169,
+          "aa_end": 294,
+          "nt_start": 633,
+          "nt_end": 1010,
+          "evalue": "",
+          "color": "#8996a3",
+          "source_annotation": {
+            "protein_id": "SRR6051182_1__TRINITY_DN1509_c0_g1_i1|ORF1",
+            "analysis": "MockInterPro",
+            "database_release": "DEMO_ONLY",
+            "signature_acc": "MOCK_DOMAIN_02",
+            "signature_desc": "演示结构域 2（位置与描述模拟）",
+            "ipr_acc": "",
+            "ipr_desc": "",
+            "aa_start": "169",
+            "aa_end": "294",
+            "coordinate_system": "protein_1_based_closed",
+            "query_length": "504",
+            "query_coverage": "0.25",
+            "score_or_evalue": "",
+            "score_type": "mock_not_scored",
+            "metadata_mode": "mock",
+            "metadata_reason": "本次测试包未保存"
+          }
+        },
+        {
+          "db": "MockInterPro",
+          "acc": "MOCK_DOMAIN_01",
+          "desc": "演示结构域 1（位置与描述模拟）",
+          "aa_start": 1,
+          "aa_end": 126,
+          "nt_start": 1137,
+          "nt_end": 1514,
+          "evalue": "",
+          "color": "#8996a3",
+          "source_annotation": {
+            "protein_id": "SRR6051182_1__TRINITY_DN1509_c0_g1_i1|ORF1",
+            "analysis": "MockInterPro",
+            "database_release": "DEMO_ONLY",
+            "signature_acc": "MOCK_DOMAIN_01",
+            "signature_desc": "演示结构域 1（位置与描述模拟）",
+            "ipr_acc": "",
+            "ipr_desc": "",
+            "aa_start": "1",
+            "aa_end": "126",
+            "coordinate_system": "protein_1_based_closed",
+            "query_length": "504",
+            "query_coverage": "0.25",
+            "score_or_evalue": "",
+            "score_type": "mock_not_scored",
+            "metadata_mode": "mock",
+            "metadata_reason": "本次测试包未保存"
+          }
+        }
+      ]
+    }
+  ],
+  "coordinate_unit": "nt",
+  "all_hits_shown": true,
+  "mock": true,
+  "dataMode": "mock",
+  "sourceNote": "演示数据：目标 v2 接口演示；当前镜像最终导出存在问题，待修复/复验。序列使用 N/X 占位，不代表真实分析结果。",
+  "sample_id": "SRR6051182_1",
+  "run_id": "downstream_run_01",
+  "purpose": "target_v2_interface",
+  "actual_final_state": "pending_final_image_validation"
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "nexominer.verified_plots.v1",
+  "status": "complete",
+  "requested_stage": "assembly",
+  "sample_id": "SRR6051182_1",
+  "source_task_output": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output",
+  "draw_method": "科研老师 Matplotlib 脚本适配版",
+  "dependencies": {
+    "python": "3.12.16",
+    "matplotlib": "3.10.8",
+    "font": "Microsoft YaHei",
+    "svg_fonttype": "path"
+  },
+  "original_scripts": [
+    {
+      "filename": "01_plot_library_composition.py",
+      "sha256": "e61d3decf24a4c6b16097d1c4e18f993b3a9e4ad2658b49f9d0d4e4ceb7214cd"
+    },
+    {
+      "filename": "03_plot_segmented_assembly.py",
+      "sha256": "90a30435602c2b50c335533fb681c121543052798a58e40ad3b976371cef89c1"
+    },
+    {
+      "filename": "04_plot_protein_annotations.py",
+      "sha256": "dca6582a29997b1f7d8888c3d53a5805914950682ac22ee21fa41c7afc7a2ee6"
+    }
+  ],
+  "sources": {
+    "assembly:segment_genomes": {
+      "filename": "genomes.tsv",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output\\02_assembly\\segment_pairing\\shard\\genomes.tsv",
+      "relative_path": "02_assembly/segment_pairing/shard/genomes.tsv",
+      "sha256": "72bba40899e7262d7912048a76f731ec35082ab3fb5531fb842284d037908e4b",
+      "bytes": 314,
+      "mock": true,
+      "fixture_path": "output/02_assembly/segment_pairing/shard/genomes.tsv"
+    },
+    "assembly:segment_members": {
+      "filename": "genome_contigs.tsv",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output\\02_assembly\\segment_pairing\\shard\\genome_contigs.tsv",
+      "relative_path": "02_assembly/segment_pairing/shard/genome_contigs.tsv",
+      "sha256": "9f78031471337abcfeb356d4c15daac7d317c1e19814d86122189f09f640d3e6",
+      "bytes": 1921,
+      "mock": true,
+      "fixture_path": "output/02_assembly/segment_pairing/shard/genome_contigs.tsv"
+    }
+  },
+  "plots": [
+    {
+      "stage": "assembly",
+      "id": "MOCK_SRR6051182_SEGMENT_G001",
+      "title": "节段组装",
+      "selector_label": "独立多节段配对示例",
+      "paths": {
+        "svg": "stage2_segments/SRR6051182_1_MOCK_SRR6051182_SEGMENT_G001_segmented_assembly.svg",
+        "png": "stage2_segments/SRR6051182_1_MOCK_SRR6051182_SEGMENT_G001_segmented_assembly.png",
+        "data": "stage2_segments/SRR6051182_1_MOCK_SRR6051182_SEGMENT_G001_segmented_assembly.data.json"
+      },
+      "source_keys": [
+        "assembly:segment_genomes",
+        "assembly:segment_members"
+      ],
+      "source_filenames": [
+        "02_assembly/segment_pairing/shard/genomes.tsv",
+        "02_assembly/segment_pairing/shard/genome_contigs.tsv"
+      ],
+      "statistics": {
+        "contigs": 3,
+        "segments": 3,
+        "expected_segments": 3,
+        "biological_nt_length": 11100
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：独立构造的多节段配对格式示例，不代表本次真实配对结果；不与真实组装记录或最终基因组关联。",
+      "purpose": "format_demo"
+    }
+  ],
+  "validation": {
+    "segmented_groups": 1,
+    "segment_coordinates_checked": true,
+    "source_files_modified": false
+  },
+  "mock": true,
+  "dataMode": "mock"
+}

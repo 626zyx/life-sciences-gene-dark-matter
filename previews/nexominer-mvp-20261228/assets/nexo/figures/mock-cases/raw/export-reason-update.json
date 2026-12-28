@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "updated_export_plots": 3,
+  "all_raw_png_svg_unchanged": 136,
+  "coordinates_and_domain_values_unchanged": true,
+  "reason": "演示数据：目标 v2 接口演示；当前镜像最终导出存在问题，待修复/复验。序列使用 N/X 占位，不代表真实分析结果。"
+}

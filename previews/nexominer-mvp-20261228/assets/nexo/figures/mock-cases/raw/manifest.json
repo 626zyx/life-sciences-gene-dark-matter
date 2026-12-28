@@ -1,0 +1,2138 @@
+{
+  "schema": "nexominer.mock_plots.v1",
+  "status": "complete",
+  "mock": true,
+  "dataMode": "mock",
+  "sample_id": "SRR6051182_1",
+  "run_id": "downstream_run_01",
+  "fixture_metadata": {
+    "mode": "mock",
+    "reason": "本次测试包未保存",
+    "case": "raw",
+    "target_run": "downstream_run_01",
+    "construction": "真实蛋白ID/长度/标准命中数量 + 明确模拟的位置和最终对象",
+    "sourceNotes": {
+      "general": "演示数据：本次测试包未保存完整度/RdRp成员明细；最终输出另有镜像导出待修复/复验问题。以下对象仅用于演示交互，不代表实际分析结果或最终数量。",
+      "annotation": "蛋白编号、长度、标准 InterPro 命中数来自真实状态表；域位置、域标识与描述为模拟。标准计数为0不等于六库无命中。",
+      "final": "当前镜像最终导出存在问题，待修复/复验；此为目标v2接口演示。仅构造3个演示基因组/3条contig/3条RdRp，不代表实际最终数量。沿用自身真实contig编号和长度；核酸N、蛋白X均为占位，不是可用生物序列。",
+      "segmentDemo": "独立构造的多节段配对格式示例，不代表本次真实配对结果。组、成员、参考蛋白与坐标均为MOCK；不关联真实未解析组，不提供Reads支持。"
+    },
+    "figureInputs": {
+      "task_output": "raw/output",
+      "stages": [
+        "assembly",
+        "annotation",
+        "export"
+      ],
+      "reads_enabled": false,
+      "assembly_task_output": "raw/output",
+      "assembly_is_independent_format_demo": true
+    },
+    "real_standard_hit_total": 70,
+    "actualFinalState": "pending",
+    "demoFinalState": "mock",
+    "finalMetadata": {
+      "mode": "mock",
+      "reason": "当前镜像最终导出存在问题，待修复/复验；此为目标v2接口演示",
+      "case": "raw",
+      "target_run": "downstream_run_01",
+      "purpose": "target_v2_interface",
+      "actual_final_state": "pending_final_image_validation"
+    },
+    "segmentDemoMetadata": {
+      "mode": "mock",
+      "reason": "独立构造的多节段配对格式示例，不代表本次真实配对结果",
+      "case": "raw",
+      "target_run": "downstream_run_01",
+      "purpose": "format_demo",
+      "fixture_run": "mock_segment_format_01"
+    }
+  },
+  "fixture_metadata_sha256": "edebe20055b58a61a4faf16394f7fb6436cb43f8d945f7ff4a7ab8ddb0bfe646",
+  "sources": {
+    "annotation:protein_fasta": {
+      "filename": "all_original_proteins.fasta",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output\\03_annotation\\batch_annotation\\all_original_proteins.fasta",
+      "relative_path": "03_annotation/batch_annotation/all_original_proteins.fasta",
+      "sha256": "c071296aa7cb24c2b461c5a26b8e382e3000b55c92ec1a71849872cbcc7ad31c",
+      "bytes": 40192,
+      "mock": true,
+      "fixture_path": "output/03_annotation/batch_annotation/all_original_proteins.fasta"
+    },
+    "annotation:protein_hits": {
+      "filename": "annotation_hits.tsv",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output\\03_annotation\\batch_annotation\\sixdb\\mock_coordinates\\results\\annotation_hits.tsv",
+      "relative_path": "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+      "sha256": "89b367d9ebca171558f4d340fba7806777032c4335241b361014e47617ae9add",
+      "bytes": 16242,
+      "mock": true,
+      "fixture_path": "output/03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv"
+    },
+    "annotation:protein_status": {
+      "filename": "protein_annotation_status.tsv",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output\\03_annotation\\batch_annotation\\sixdb\\mock_coordinates\\results\\protein_annotation_status.tsv",
+      "relative_path": "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv",
+      "sha256": "c4ddaca39e4caafef2f6523c6654c006bb5945e772a74a6ca93c4bdae515684f",
+      "bytes": 6868,
+      "mock": true,
+      "fixture_path": "output/03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+    },
+    "export:final_genomes": {
+      "filename": "genomes.jsonl",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output\\04_species_exports\\final_export\\genomes.jsonl",
+      "relative_path": "04_species_exports/final_export/genomes.jsonl",
+      "sha256": "76e7860f0856e999ac9be886987196c4b5a9a7e517a2c67aa28e89f94971e006",
+      "bytes": 34846,
+      "mock": true,
+      "fixture_path": "output/04_species_exports/final_export/genomes.jsonl"
+    },
+    "export:final_contigs": {
+      "filename": "contigs.jsonl",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output\\04_species_exports\\final_export\\contigs.jsonl",
+      "relative_path": "04_species_exports/final_export/contigs.jsonl",
+      "sha256": "fab740bf7c397c89ebc234b10eecf3d6bbda6300976852dfd898a776608270d1",
+      "bytes": 53037,
+      "mock": true,
+      "fixture_path": "output/04_species_exports/final_export/contigs.jsonl"
+    },
+    "assembly:segment_genomes": {
+      "filename": "genomes.tsv",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output\\02_assembly\\segment_pairing\\shard\\genomes.tsv",
+      "relative_path": "02_assembly/segment_pairing/shard/genomes.tsv",
+      "sha256": "72bba40899e7262d7912048a76f731ec35082ab3fb5531fb842284d037908e4b",
+      "bytes": 314,
+      "mock": true,
+      "fixture_path": "output/02_assembly/segment_pairing/shard/genomes.tsv"
+    },
+    "assembly:segment_members": {
+      "filename": "genome_contigs.tsv",
+      "path": "C:\\Users\\zhuyuxin\\Desktop\\生命科学\\生命科学总平台\\duanyan-life-sciences-2-main\\duanyan-life-sciences-2-main\\handoff\\mock-fixtures\\raw\\output\\02_assembly\\segment_pairing\\shard\\genome_contigs.tsv",
+      "relative_path": "02_assembly/segment_pairing/shard/genome_contigs.tsv",
+      "sha256": "9f78031471337abcfeb356d4c15daac7d317c1e19814d86122189f09f640d3e6",
+      "bytes": 1921,
+      "mock": true,
+      "fixture_path": "output/02_assembly/segment_pairing/shard/genome_contigs.tsv"
+    }
+  },
+  "plots": [
+    {
+      "stage": "assembly",
+      "id": "MOCK_SRR6051182_SEGMENT_G001",
+      "title": "节段组装",
+      "selector_label": "独立多节段配对示例",
+      "paths": {
+        "svg": "stage2_segments/SRR6051182_1_MOCK_SRR6051182_SEGMENT_G001_segmented_assembly.svg",
+        "png": "stage2_segments/SRR6051182_1_MOCK_SRR6051182_SEGMENT_G001_segmented_assembly.png",
+        "data": "stage2_segments/SRR6051182_1_MOCK_SRR6051182_SEGMENT_G001_segmented_assembly.data.json"
+      },
+      "source_keys": [
+        "assembly:segment_genomes",
+        "assembly:segment_members"
+      ],
+      "source_filenames": [
+        "02_assembly/segment_pairing/shard/genomes.tsv",
+        "02_assembly/segment_pairing/shard/genome_contigs.tsv"
+      ],
+      "statistics": {
+        "contigs": 3,
+        "segments": 3,
+        "expected_segments": 3,
+        "biological_nt_length": 11100
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：独立构造的多节段配对格式示例，不代表本次真实配对结果；不与真实组装记录或最终基因组关联。",
+      "purpose": "format_demo"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__cluster_1_k29_0_98f52ec2acf5|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__cluster_1_k29_0_98f52ec2acf5|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__cluster_1_k29_0_98f52ec2acf5_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__cluster_1_k29_0_98f52ec2acf5_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__cluster_1_k29_0_98f52ec2acf5_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 343,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN1048_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN1048_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1048_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1048_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1048_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 827,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN1048_c0_g2_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN1048_c0_g2_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1048_c0_g2_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1048_c0_g2_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1048_c0_g2_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 366,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN11_c0_g2_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN11_c0_g2_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g2_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g2_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g2_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 565,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN11_c0_g2_i2|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN11_c0_g2_i2|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g2_i2_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g2_i2_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g2_i2_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 1076,
+        "domain_hits": 3,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN11_c0_g2_i2|ORF2",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN11_c0_g2_i2|ORF2",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g2_i2_ORF2_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g2_i2_ORF2_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g2_i2_ORF2_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 264,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN11_c0_g3_i5|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN11_c0_g3_i5|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g3_i5_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g3_i5_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g3_i5_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 1919,
+        "domain_hits": 3,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN11_c0_g3_i5|ORF2",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN11_c0_g3_i5|ORF2",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g3_i5_ORF2_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g3_i5_ORF2_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN11_c0_g3_i5_ORF2_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 2182,
+        "domain_hits": 4,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN12791_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN12791_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN12791_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN12791_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN12791_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 73,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN13638_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN13638_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN13638_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN13638_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN13638_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 58,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN14218_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN14218_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN14218_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN14218_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN14218_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 199,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN1509_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN1509_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1509_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1509_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1509_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 504,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN1606_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN1606_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1606_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1606_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1606_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 100,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__cluster_12_k69_0_1dc415861ae1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__cluster_12_k69_0_1dc415861ae1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__cluster_12_k69_0_1dc415861ae1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__cluster_12_k69_0_1dc415861ae1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__cluster_12_k69_0_1dc415861ae1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 424,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN16769_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN16769_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN16769_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN16769_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN16769_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 118,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN18141_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN18141_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN18141_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN18141_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN18141_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 276,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN1869_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN1869_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1869_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1869_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1869_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 623,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN1869_c0_g2_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN1869_c0_g2_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1869_c0_g2_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1869_c0_g2_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN1869_c0_g2_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 2487,
+        "domain_hits": 8,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN20994_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN20994_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN20994_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN20994_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN20994_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 182,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN21154_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN21154_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN21154_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN21154_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN21154_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 179,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN22073_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN22073_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN22073_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN22073_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN22073_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 152,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN22255_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN22255_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN22255_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN22255_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN22255_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 79,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN23907_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN23907_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN23907_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN23907_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN23907_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 149,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN23964_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN23964_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN23964_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN23964_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN23964_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 134,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN24499_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN24499_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN24499_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN24499_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN24499_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 77,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN24994_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN24994_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN24994_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN24994_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN24994_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 44,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN25416_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN25416_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN25416_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN25416_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN25416_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 99,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN27018_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN27018_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN27018_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN27018_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN27018_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 181,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN27869_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN27869_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN27869_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN27869_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN27869_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 108,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN28783_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN28783_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN28783_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN28783_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN28783_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 73,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN29_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN29_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 1256,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN29_c0_g1_i1|ORF2",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN29_c0_g1_i1|ORF2",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF2_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF2_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF2_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 2790,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN29_c0_g1_i1|ORF3",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN29_c0_g1_i1|ORF3",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF3_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF3_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF3_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 1447,
+        "domain_hits": 3,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN29_c0_g1_i1|ORF4",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN29_c0_g1_i1|ORF4",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF4_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF4_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF4_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 389,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN29_c0_g1_i1|ORF5",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN29_c0_g1_i1|ORF5",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF5_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF5_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i1_ORF5_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 1020,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN29_c0_g1_i3|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN29_c0_g1_i3|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 1256,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN29_c0_g1_i3|ORF2",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN29_c0_g1_i3|ORF2",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF2_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF2_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF2_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 2790,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN29_c0_g1_i3|ORF3",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN29_c0_g1_i3|ORF3",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF3_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF3_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF3_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 1447,
+        "domain_hits": 3,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN29_c0_g1_i3|ORF4",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN29_c0_g1_i3|ORF4",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF4_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF4_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF4_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 389,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN29_c0_g1_i3|ORF5",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN29_c0_g1_i3|ORF5",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF5_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF5_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i3_ORF5_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 1020,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN29_c0_g1_i5|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN29_c0_g1_i5|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i5_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i5_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN29_c0_g1_i5_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 225,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN30524_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN30524_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN30524_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN30524_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN30524_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 125,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN390_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN390_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 1297,
+        "domain_hits": 4,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN390_c0_g1_i4|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN390_c0_g1_i4|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i4_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i4_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i4_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 1084,
+        "domain_hits": 3,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN390_c0_g1_i6|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN390_c0_g1_i6|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i6_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i6_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i6_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 945,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN390_c0_g1_i7|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN390_c0_g1_i7|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i7_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i7_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i7_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 767,
+        "domain_hits": 3,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN390_c0_g1_i9|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN390_c0_g1_i9|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i9_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i9_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN390_c0_g1_i9_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 1069,
+        "domain_hits": 3,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN3996_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN3996_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN3996_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN3996_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN3996_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 129,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN4841_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN4841_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN4841_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN4841_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN4841_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 271,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN5688_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN5688_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN5688_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN5688_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN5688_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 194,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN629_c1_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN629_c1_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN629_c1_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN629_c1_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN629_c1_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 318,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN629_c1_g1_i2|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN629_c1_g1_i2|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN629_c1_g1_i2_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN629_c1_g1_i2_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN629_c1_g1_i2_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 318,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN6318_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN6318_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN6318_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN6318_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN6318_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 301,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN6396_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN6396_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN6396_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN6396_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN6396_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 212,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN8221_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN8221_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8221_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8221_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8221_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 266,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__cluster_48_k29_0_d0bb79402386|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__cluster_48_k29_0_d0bb79402386|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__cluster_48_k29_0_d0bb79402386_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__cluster_48_k29_0_d0bb79402386_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__cluster_48_k29_0_d0bb79402386_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 383,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN8405_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN8405_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8405_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8405_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8405_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 135,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN8981_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN8981_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8981_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8981_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8981_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 362,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN8981_c0_g1_i2|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN8981_c0_g1_i2|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8981_c0_g1_i2_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8981_c0_g1_i2_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8981_c0_g1_i2_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 362,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN32226_c0_g1_i2|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN32226_c0_g1_i2|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN32226_c0_g1_i2_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN32226_c0_g1_i2_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN32226_c0_g1_i2_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 40,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN8981_c0_g1_i3|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN8981_c0_g1_i3|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8981_c0_g1_i3_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8981_c0_g1_i3_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8981_c0_g1_i3_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 362,
+        "domain_hits": 2,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN8332_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN8332_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8332_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8332_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN8332_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 76,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN23718_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN23718_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN23718_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN23718_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN23718_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 75,
+        "domain_hits": 0,
+        "status": "no_hit"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN10786_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN10786_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN10786_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN10786_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN10786_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 67,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "annotation",
+      "id": "SRR6051182_1__TRINITY_DN5274_c0_g1_i1|ORF1",
+      "title": "蛋白结构域",
+      "selector_label": "SRR6051182_1__TRINITY_DN5274_c0_g1_i1|ORF1",
+      "paths": {
+        "svg": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN5274_c0_g1_i1_ORF1_protein_architecture.svg",
+        "png": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN5274_c0_g1_i1_ORF1_protein_architecture.png",
+        "data": "stage3_proteins/SRR6051182_1_SRR6051182_1__TRINITY_DN5274_c0_g1_i1_ORF1_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "annotation:protein_fasta",
+        "annotation:protein_hits",
+        "annotation:protein_status"
+      ],
+      "source_filenames": [
+        "03_annotation/batch_annotation/all_original_proteins.fasta",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/annotation_hits.tsv",
+        "03_annotation/batch_annotation/sixdb/mock_coordinates/results/protein_annotation_status.tsv"
+      ],
+      "statistics": {
+        "aa_length": 90,
+        "domain_hits": 1,
+        "status": "annotated"
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。"
+    },
+    {
+      "stage": "export",
+      "id": "MOCK_SRR6051182_G_001",
+      "title": "ORF 与蛋白结构域",
+      "selector_label": "MOCK_SRR6051182_G_001",
+      "paths": {
+        "svg": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_001_protein_architecture.svg",
+        "png": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_001_protein_architecture.png",
+        "data": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_001_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "export:final_genomes",
+        "export:final_contigs"
+      ],
+      "source_filenames": [
+        "04_species_exports/final_export/genomes.jsonl",
+        "04_species_exports/final_export/contigs.jsonl"
+      ],
+      "statistics": {
+        "contigs": 1,
+        "cds": 1,
+        "domain_hits": 3,
+        "biological_nt_length": 12449
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：目标 v2 接口演示；当前镜像最终导出存在问题，待修复/复验。序列使用 N/X 占位，不代表真实分析结果。",
+      "purpose": "target_v2_interface"
+    },
+    {
+      "stage": "export",
+      "id": "MOCK_SRR6051182_G_003",
+      "title": "ORF 与蛋白结构域",
+      "selector_label": "MOCK_SRR6051182_G_003",
+      "paths": {
+        "svg": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_003_protein_architecture.svg",
+        "png": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_003_protein_architecture.png",
+        "data": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_003_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "export:final_genomes",
+        "export:final_contigs"
+      ],
+      "source_filenames": [
+        "04_species_exports/final_export/genomes.jsonl",
+        "04_species_exports/final_export/contigs.jsonl"
+      ],
+      "statistics": {
+        "contigs": 1,
+        "cds": 1,
+        "domain_hits": 8,
+        "biological_nt_length": 7599
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：目标 v2 接口演示；当前镜像最终导出存在问题，待修复/复验。序列使用 N/X 占位，不代表真实分析结果。",
+      "purpose": "target_v2_interface"
+    },
+    {
+      "stage": "export",
+      "id": "MOCK_SRR6051182_G_002",
+      "title": "ORF 与蛋白结构域",
+      "selector_label": "MOCK_SRR6051182_G_002",
+      "paths": {
+        "svg": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_002_protein_architecture.svg",
+        "png": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_002_protein_architecture.png",
+        "data": "stage5_genomes/SRR6051182_1_MOCK_SRR6051182_G_002_protein_architecture.data.json"
+      },
+      "source_keys": [
+        "export:final_genomes",
+        "export:final_contigs"
+      ],
+      "source_filenames": [
+        "04_species_exports/final_export/genomes.jsonl",
+        "04_species_exports/final_export/contigs.jsonl"
+      ],
+      "statistics": {
+        "contigs": 1,
+        "cds": 1,
+        "domain_hits": 2,
+        "biological_nt_length": 1515
+      },
+      "mock": true,
+      "dataMode": "mock",
+      "sourceNote": "演示数据：目标 v2 接口演示；当前镜像最终导出存在问题，待修复/复验。序列使用 N/X 占位，不代表真实分析结果。",
+      "purpose": "target_v2_interface"
+    }
+  ],
+  "export_metadata_refreshed_without_redraw": true,
+  "additional_fixture_metadata": {
+    "assembly": {
+      "metadata": {
+        "mode": "mock",
+        "reason": "独立构造的多节段配对格式示例，不代表本次真实配对结果",
+        "case": "raw",
+        "target_run": "downstream_run_01",
+        "purpose": "format_demo",
+        "fixture_run": "mock_segment_format_01"
+      },
+      "sourceNote": "独立构造的多节段配对格式示例，不代表本次真实配对结果。组、成员、参考蛋白与坐标均为MOCK；不关联真实未解析组，不提供Reads支持。",
+      "groups": 1,
+      "members": 3,
+      "reads_metrics": false,
+      "real_group_links": false
+    }
+  }
+}

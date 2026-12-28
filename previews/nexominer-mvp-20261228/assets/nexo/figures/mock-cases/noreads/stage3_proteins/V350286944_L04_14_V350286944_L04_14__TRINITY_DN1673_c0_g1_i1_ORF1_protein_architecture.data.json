@@ -1,0 +1,35 @@
+{
+  "protein_id": "V350286944_L04_14__TRINITY_DN1673_c0_g1_i1|ORF1",
+  "aa_length": 98,
+  "coordinate_system": "protein_1_based_closed",
+  "domain_hits": [
+    {
+      "protein_id": "V350286944_L04_14__TRINITY_DN1673_c0_g1_i1|ORF1",
+      "analysis": "VFAM",
+      "database_release": "235",
+      "signature_acc": "VFAM06465",
+      "signature_desc": "-",
+      "aa_start": "1",
+      "aa_end": "98",
+      "coordinate_system": "protein_1_based_closed",
+      "query_length": "98",
+      "query_coverage": "1.0",
+      "score_or_evalue": "2.6e-34",
+      "score_type": "independent_domain_evalue",
+      "ipr_acc": "",
+      "ipr_desc": "",
+      "hmm_start": "3138",
+      "hmm_end": "3235",
+      "full_sequence_evalue": "2.4e-34",
+      "conditional_domain_evalue": "6.6e-39",
+      "independent_domain_evalue": "2.6e-34",
+      "raw_record_json": "[\"VFAM06465\", \"-\", \"3971\", \"V350286944_L04_14__TRINITY_DN1673_c0_g1_i1|ORF1\", \"-\", \"98\", \"2.4e-34\", \"118.3\", \"0.6\", \"1\", \"1\", \"6.6e-39\", \"2.6e-34\", \"118.2\", \"0.6\", \"3138\", \"3235\", \"1\", \"98\", \"1\", \"98\", \"0.99\", \"-\"]"
+    }
+  ],
+  "all_hits_shown": true,
+  "mock": true,
+  "dataMode": "mock",
+  "sourceNote": "演示数据：原测试包未保存此阶段明细；独立模板仅用于展示交互，不代表本次运行结果。",
+  "sample_id": "V350286944_L04_14",
+  "run_id": "v350_noreads_02"
+}

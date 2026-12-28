@@ -1,0 +1,12 @@
+{
+  "protein_id": "SRR6051182_1__TRINITY_DN29_c0_g1_i3|ORF4",
+  "aa_length": 389,
+  "coordinate_system": "protein_1_based_closed",
+  "domain_hits": [],
+  "all_hits_shown": true,
+  "mock": true,
+  "dataMode": "mock",
+  "sourceNote": "演示数据：蛋白编号、长度与标准 InterPro 命中数来自已保存结果；结构域坐标和说明为模拟，不代表真实注释。",
+  "sample_id": "SRR6051182_1",
+  "run_id": "downstream_run_01"
+}
